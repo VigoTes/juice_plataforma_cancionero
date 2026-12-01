@@ -10,12 +10,21 @@
 
 @if ($con_portada)
   @section('fondo', $con_portada->getUrlPortada())
-  @section('og_imagen', $con_portada->getUrlPortada())
 @endif
+@section('og_imagen', asset('img/fotos/luna-roja.jpg'))
+@section('precargas')
+  <link rel="preload" as="image" href="{{ asset('img/fotos/luna-roja.jpg') }}">
+@endsection
 
 @section('contenido')
   <main>
     <header class="portada-listado">
+      <figure class="portada-listado__foto">
+        <img src="{{ asset('img/fotos/luna-roja.jpg') }}" width="817" height="791"
+          alt="Juguito de Maracuyá canta bajo luz roja frente a una luna llena proyectada">
+      </figure>
+
+      <div class="portada-listado__texto-bloque">
       <p class="portada-listado__artista">{{ Configuracion::nombreArtista }}</p>
       <h1 class="portada-listado__titulo">Cancionero</h1>
       <p class="portada-listado__texto">
@@ -29,6 +38,7 @@
           <input type="search" id="buscar" placeholder="Buscar canción" autocomplete="off">
         </div>
       @endif
+      </div>
     </header>
 
     @if ($canciones->isEmpty())
@@ -87,11 +97,43 @@
         </p>
       </div>
 
+      <div class="proyecto__lateral">
+      <figure class="proyecto__foto">
+        <img src="{{ asset('img/fotos/escalinata.jpg') }}" width="1335" height="1178" loading="lazy"
+          alt="Juguito de Maracuyá sentado en una escalinata de concreto, bajo un cielo nublado">
+      </figure>
+
       <ul class="proyecto__datos">
         <li><span>Desde</span> Trujillo, con raíces en Cajamarca</li>
         <li><span>Sonido</span> Canto popular, coplas de carnaval, indie y sintetizadores</li>
         <li><span>Compone desde</span> 2016</li>
         <li><span>Síguelo en</span> <a href="{{ Configuracion::instagramArtista }}" target="_blank" rel="noopener" data-registro="instagram">Instagram</a></li>
+      </ul>
+      </div>
+    </section>
+
+    @php
+      $fotos_vivo = [
+          ['vivo-microfono-flor', 881, 1100, 'Cantando al micrófono con una flor en la mano, entre luces rojas'],
+          ['bateria-alianza', 1400, 933, 'Tocando la batería en la Alianza Francesa de Trujillo'],
+          ['vivo-luz-verde', 733, 1100, 'Cantando con camisa roja, iluminado de verde y magenta'],
+          ['vivo-proyeccion-luna', 619, 1100, 'Tocando guitarra eléctrica frente a una proyección de la superficie lunar'],
+          ['vivo-bandera', 733, 1100, 'Cantando con los brazos abiertos frente a una pared de ladrillo con banderines'],
+          ['vivo-farol', 733, 1100, 'Cantando de noche bajo un farol, con luz violeta'],
+          ['vivo-cantando', 733, 1100, 'Cantando con los ojos cerrados, flores atadas al pie de micrófono'],
+          ['bateria-retrato', 1400, 934, 'Retrato tras la batería en la Alianza Francesa de Trujillo'],
+          ['vivo-ladrillos', 733, 1100, 'Cantando frente a una pared de ladrillo, con un amplificador detrás'],
+      ];
+    @endphp
+    <section class="en-vivo" aria-labelledby="titulo-en-vivo">
+      <h2 id="titulo-en-vivo" class="en-vivo__titulo">En vivo</h2>
+      <p class="en-vivo__texto">Desde 2019, en escenarios de la macrorregión Norte del Perú.</p>
+      <ul class="galeria">
+        @foreach ($fotos_vivo as [$foto, $ancho, $alto, $alt])
+          <li>
+            <img src="{{ asset('img/fotos/' . $foto . '.jpg') }}" width="{{ $ancho }}" height="{{ $alto }}" loading="lazy" alt="{{ $alt }}">
+          </li>
+        @endforeach
       </ul>
     </section>
   </main>

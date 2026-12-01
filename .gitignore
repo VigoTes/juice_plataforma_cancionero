@@ -35,3 +35,4 @@ database/database_dni_indexed.sqlite
 
 # MP3 originales para importar con `php artisan cancionero:importar documentacion`
 /documentacion/*.mp3
+/documentacion/fotos_originales/

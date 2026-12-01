@@ -191,9 +191,32 @@ a {
    ========================================================== */
 
 .portada-listado {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 5rem);
   max-width: 1400px;
   margin: 0 auto;
-  padding: clamp(2.5rem, 7vw, 5rem) var(--margen) clamp(1.5rem, 4vw, 2.5rem);
+  padding: clamp(2.5rem, 7vw, 5rem) var(--margen) clamp(2rem, 5vw, 3.5rem);
+}
+
+/* Foto del artista: a la derecha del título en escritorio */
+.portada-listado__foto {
+  order: 2;
+  margin: 0;
+  justify-self: end;
+  width: 100%;
+  max-width: 480px;
+}
+
+.portada-listado__foto img {
+  width: 100%;
+  aspect-ratio: 817 / 791;
+  object-fit: cover;
+  border-radius: 3px;
+  box-shadow:
+    0 2px 0 rgba(251, 238, 219, 0.06),
+    0 40px 90px -30px rgba(12, 6, 32, 0.85);
 }
 
 .portada-listado__artista {
@@ -355,6 +378,35 @@ a {
   color: var(--nube);
 }
 
+@media (max-width: 560px) {
+  .canciones {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tarjeta__titulo {
+    font-size: 1.125rem;
+  }
+
+  .tarjeta__portada .etiqueta {
+    top: 0.5rem;
+    left: 0.5rem;
+    font-size: 0.6875rem;
+  }
+}
+
+@media (max-width: 760px) {
+  .portada-listado {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.75rem;
+  }
+
+  .portada-listado__foto {
+    order: 0;
+    justify-self: center;
+    max-width: 22rem;
+  }
+}
+
 /* Sobre el proyecto: franja naranja, como "Sobre la canción" */
 .proyecto {
   display: grid;
@@ -395,6 +447,16 @@ a {
   text-underline-offset: 0.15em;
 }
 
+.proyecto__foto {
+  margin: 0 0 1.75rem;
+}
+
+.proyecto__foto img {
+  width: 100%;
+  border-radius: 3px;
+  box-shadow: 0 30px 60px -35px rgba(42, 33, 70, 0.7);
+}
+
 .proyecto__datos {
   margin: 0;
   padding: 0;
@@ -421,6 +483,45 @@ a {
   .proyecto {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+/* En vivo: galería de fotos en columnas, sin recortar */
+.en-vivo {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: clamp(3.5rem, 8vw, 6rem) var(--margen) clamp(2rem, 5vw, 3rem);
+}
+
+.en-vivo__titulo {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  line-height: 1.15;
+}
+
+.en-vivo__texto {
+  margin: 0.4rem 0 2rem;
+  color: var(--nube);
+}
+
+.galeria {
+  columns: 3 16rem;
+  column-gap: clamp(0.75rem, 1.5vw, 1.25rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.galeria li {
+  break-inside: avoid;
+  margin-bottom: clamp(0.75rem, 1.5vw, 1.25rem);
+}
+
+.galeria img {
+  width: 100%;
+  border-radius: 3px;
+  box-shadow: 0 30px 60px -30px rgba(12, 6, 32, 0.85);
 }
 
 /* ==========================================================
