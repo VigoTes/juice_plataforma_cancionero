@@ -1,0 +1,8 @@
+@include('ComponentesUI.marac_password', ['seccion' => 'js'])
+@include('ComponentesUI.marac_toggle', ['seccion' => 'js'])
+@include('ComponentesUI.dropzone', ['seccion' => 'js'])
+@include('ComponentesUI.loading_bar', ['seccion' => 'js'])
+@include('ComponentesUI.async_button_javascript')
+@include('ComponentesUI.marac_image_zoom', ['seccion' => 'js'])
+@include('ComponentesUI.marac_dropzone', ['seccion' => 'js'])
+@include('ComponentesUI.contador_caracteres', ['seccion' => 'js'])

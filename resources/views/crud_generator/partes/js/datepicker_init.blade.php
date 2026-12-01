@@ -1,0 +1,1 @@
+$("#{{ $name }}").datepicker(date_config);

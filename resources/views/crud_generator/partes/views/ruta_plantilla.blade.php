@@ -1,0 +1,1 @@
+@{{ asset('{!! $ruta_plantilla !!}') }}

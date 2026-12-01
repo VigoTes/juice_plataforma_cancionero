@@ -1,0 +1,1 @@
+Route::post('/routename/import_json', [controllername::class, 'import_json'])->name('routename.import_json');

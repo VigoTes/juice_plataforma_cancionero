@@ -1,0 +1,75 @@
+.estado_documento {
+  padding: 0px 10px;
+  border-radius: 5px;
+  outline: 1px solid rgb(203, 203, 203);
+  text-align: center;
+}
+
+.estado_documento.cot.aprobada {
+  background-color: rgb(0, 168, 0);
+  color: rgb(255, 255, 255);
+}
+
+.estado_documento.cot.enviada {
+  background-color: rgb(100, 100, 100);
+  color: rgb(255, 255, 255);
+}
+
+.estado_documento.cot.implementada {
+  background-color: rgb(141, 113, 0);
+  color: rgb(255, 255, 255);
+}
+
+.estado_documento.cot.pagada {
+  background-color: rgb(0, 96, 141);
+  color: rgb(255, 255, 255);
+}
+
+.estado_documento.cot.rechazada {
+  background-color: rgb(93, 0, 0);
+  color: rgb(255, 255, 255);
+}
+
+.estado_documento.cot.rehecha_en_otra {
+  background-color: rgb(169, 0, 0);
+  color: rgb(255, 255, 255);
+}
+
+
+
+
+
+
+
+
+.estado_documento.sapi.success {
+  background-color: rgb(0, 173, 0);
+  color: rgb(255, 255, 255);
+}
+
+.estado_documento.sapi.no_encontrado {
+  background-color: rgb(93, 0, 0);
+  color: rgb(255, 255, 255);
+}
+
+
+
+.estado_documento.video.creado {
+  background-color: rgb(170, 170, 170);
+  color: rgb(255, 255, 255);
+}
+
+.estado_documento.video.transcrita {
+  background-color: rgb(87, 71, 0);
+  color: rgb(255, 255, 255);
+}
+
+.estado_documento.video.subida_youtube {
+  background-color: rgb(188, 0, 0);
+  color: rgb(255, 255, 255);
+}
+
+.estado_documento.video.procesada {
+  background-color: rgb(24, 95, 0);
+  color: rgb(255, 255, 255);
+}

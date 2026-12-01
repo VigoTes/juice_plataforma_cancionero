@@ -1,0 +1,302 @@
+[
+    {
+        "region": "Piura",
+        "fuente_url": "https:\/\/www.gob.pe\/institucion\/mtpe\/informes-publicaciones\/7519108-demanda-de-ocupaciones-en-piura-2026",
+        "sectores": [
+            {
+                "nombre": "Agroindustria",
+                "demanda_porcentaje": "28%",
+                "competencias": "Trabajo en equipo, control de calidad, seguridad laboral",
+                "niveles_formacion": [
+                    "Secundaria",
+                    "Técnico",
+                    "Universitario"
+                ],
+                "salario": {
+                    "min": 1200,
+                    "max": 2800
+                }
+            },
+            {
+                "nombre": "Comercio",
+                "demanda_porcentaje": "22%",
+                "competencias": "Atención al cliente, ventas, manejo de caja",
+                "niveles_formacion": [
+                    "Secundaria",
+                    "Técnico"
+                ],
+                "salario": {
+                    "min": 1130,
+                    "max": 2200
+                }
+            },
+            {
+                "nombre": "Servicios",
+                "demanda_porcentaje": "18%",
+                "competencias": "Comunicación, herramientas digitales, servicio al cliente",
+                "niveles_formacion": [
+                    "Técnico",
+                    "Universitario"
+                ],
+                "salario": {
+                    "min": 1300,
+                    "max": 3000
+                }
+            },
+            {
+                "nombre": "Construcción",
+                "demanda_porcentaje": "15%",
+                "competencias": "Lectura de planos, SST, trabajo en campo",
+                "niveles_formacion": [
+                    "Técnico"
+                ],
+                "salario": {
+                    "min": 1500,
+                    "max": 3500
+                }
+            },
+            {
+                "nombre": "Manufactura",
+                "demanda_porcentaje": "10%",
+                "competencias": "Operación de maquinaria, control de procesos",
+                "niveles_formacion": [
+                    "Técnico"
+                ],
+                "salario": {
+                    "min": 1300,
+                    "max": 2800
+                }
+            }
+        ],
+        "niveles_porcentaje": {
+            "Universitario": 24,
+            "Técnico": 49,
+            "Secundaria": 26
+        }
+    },
+    {
+        "region": "La Libertad",
+        "fuente_url": "https:\/\/www.gob.pe\/institucion\/mtpe\/informes-publicaciones\/7518915-demanda-de-ocupaciones-en-la-libertad-2026",
+        "sectores": [
+            {
+                "nombre": "Agroindustria",
+                "demanda_porcentaje": "30%",
+                "competencias": "Producción agrícola, inocuidad, logística",
+                "niveles_formacion": [
+                    "Secundaria",
+                    "Técnico",
+                    "Universitario"
+                ],
+                "salario": {
+                    "min": 1200,
+                    "max": 3000
+                }
+            },
+            {
+                "nombre": "Comercio",
+                "demanda_porcentaje": "20%",
+                "competencias": "Ventas, atención al cliente",
+                "niveles_formacion": [
+                    "Secundaria",
+                    "Técnico"
+                ],
+                "salario": {
+                    "min": 1130,
+                    "max": 2300
+                }
+            },
+            {
+                "nombre": "Manufactura",
+                "demanda_porcentaje": "18%",
+                "competencias": "Producción, control de calidad",
+                "niveles_formacion": [
+                    "Técnico"
+                ],
+                "salario": {
+                    "min": 1400,
+                    "max": 3200
+                }
+            },
+            {
+                "nombre": "Servicios",
+                "demanda_porcentaje": "17%",
+                "competencias": "Competencias digitales, comunicación",
+                "niveles_formacion": [
+                    "Técnico",
+                    "Universitario"
+                ],
+                "salario": {
+                    "min": 1300,
+                    "max": 3500
+                }
+            },
+            {
+                "nombre": "Construcción",
+                "demanda_porcentaje": "10%",
+                "competencias": "Seguridad ocupacional, supervisión",
+                "niveles_formacion": [
+                    "Técnico"
+                ],
+                "salario": {
+                    "min": 1600,
+                    "max": 3800
+                }
+            }
+        ],
+        "niveles_porcentaje": {
+            "Universitario": 24,
+            "Técnico": 49,
+            "Secundaria": 26
+        }
+    },
+    {
+        "region": "Cajamarca",
+        "fuente_url": "https:\/\/www.gob.pe\/institucion\/mtpe\/informes-publicaciones\/6357147-demanda-de-ocupaciones-en-cajamarca-2025",
+        "sectores": [
+            {
+                "nombre": "Comercio",
+                "demanda_porcentaje": "24%",
+                "competencias": "Atención al cliente, ventas",
+                "niveles_formacion": [
+                    "Secundaria",
+                    "Técnico"
+                ],
+                "salario": {
+                    "min": 1130,
+                    "max": 2300
+                }
+            },
+            {
+                "nombre": "Servicios",
+                "demanda_porcentaje": "22%",
+                "competencias": "Comunicación, organización",
+                "niveles_formacion": [
+                    "Técnico",
+                    "Universitario"
+                ],
+                "salario": {
+                    "min": 1300,
+                    "max": 3000
+                }
+            },
+            {
+                "nombre": "Construcción",
+                "demanda_porcentaje": "18%",
+                "competencias": "Seguridad laboral, operación de equipos",
+                "niveles_formacion": [
+                    "Técnico"
+                ],
+                "salario": {
+                    "min": 1500,
+                    "max": 3800
+                }
+            },
+            {
+                "nombre": "Agropecuario",
+                "demanda_porcentaje": "16%",
+                "competencias": "Producción agrícola y pecuaria",
+                "niveles_formacion": [
+                    "Secundaria",
+                    "Técnico"
+                ],
+                "salario": {
+                    "min": 1200,
+                    "max": 2600
+                }
+            },
+            {
+                "nombre": "Minería y actividades extractivas",
+                "demanda_porcentaje": "12%",
+                "competencias": "Seguridad, mantenimiento, operación de maquinaria",
+                "niveles_formacion": [
+                    "Técnico",
+                    "Universitario"
+                ],
+                "salario": {
+                    "min": 2500,
+                    "max": 5500
+                }
+            }
+        ],
+        "niveles_porcentaje": {
+            "Universitario": 20,
+            "Técnico": 55,
+            "Secundaria": 24
+        }
+    },
+    {
+        "region": "Perú (Nacional)",
+        "fuente_url": "https:\/\/www.gob.pe\/institucion\/mtpe\/colecciones\/1873-observatorio-socio-economico-laboral-osel",
+        "sectores": [
+            {
+                "nombre": "Servicios",
+                "demanda_porcentaje": "28%",
+                "competencias": "Comunicación, herramientas digitales, resolución de problemas",
+                "niveles_formacion": [
+                    "Técnico",
+                    "Universitario"
+                ],
+                "salario": {
+                    "min": 1300,
+                    "max": 3500
+                }
+            },
+            {
+                "nombre": "Comercio",
+                "demanda_porcentaje": "22%",
+                "competencias": "Ventas, negociación, atención al cliente",
+                "niveles_formacion": [
+                    "Secundaria",
+                    "Técnico"
+                ],
+                "salario": {
+                    "min": 1130,
+                    "max": 2500
+                }
+            },
+            {
+                "nombre": "Manufactura",
+                "demanda_porcentaje": "16%",
+                "competencias": "Producción, calidad, automatización",
+                "niveles_formacion": [
+                    "Técnico"
+                ],
+                "salario": {
+                    "min": 1400,
+                    "max": 3500
+                }
+            },
+            {
+                "nombre": "Construcción",
+                "demanda_porcentaje": "12%",
+                "competencias": "Seguridad ocupacional, supervisión",
+                "niveles_formacion": [
+                    "Técnico"
+                ],
+                "salario": {
+                    "min": 1600,
+                    "max": 4000
+                }
+            },
+            {
+                "nombre": "Agroindustria",
+                "demanda_porcentaje": "10%",
+                "competencias": "Producción, logística, control de calidad",
+                "niveles_formacion": [
+                    "Secundaria",
+                    "Técnico",
+                    "Universitario"
+                ],
+                "salario": {
+                    "min": 1200,
+                    "max": 3000
+                }
+            }
+        ],
+        "niveles_porcentaje": {
+            "Universitario": 24,
+            "Técnico": 56,
+            "Secundaria": 20
+        }
+    }
+]

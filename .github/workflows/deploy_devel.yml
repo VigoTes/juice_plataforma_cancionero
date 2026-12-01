@@ -1,0 +1,86 @@
+on:
+  push:
+    branches: [devel]
+name: Publish Website to CPanel
+jobs:
+  FTP-Deploy-Action:
+    if: github.ref_name == 'devel'
+    name: Deploy devel
+    runs-on: ubuntu-latest
+    steps:
+    - name: get lastest code
+      uses: actions/checkout@v3
+      with:
+        fetch-depth: 2
+
+    - name: get changed files
+      id: changed_files
+      run: |
+        FILES=$(git diff --name-only HEAD~1 HEAD)
+        COUNT=$(echo "$FILES" | grep -c .)
+        echo "count=$COUNT" >> $GITHUB_OUTPUT
+
+        if [ "$COUNT" -lt 10 ]; then
+          LIST=$(echo "$FILES" | sed 's/^/  - /' | tr '\n' '\n')
+          echo "list<<EOF" >> $GITHUB_OUTPUT
+          echo "$LIST" >> $GITHUB_OUTPUT
+          echo "EOF" >> $GITHUB_OUTPUT
+        else
+          echo "list=" >> $GITHUB_OUTPUT
+        fi
+
+    - name: send telegram started-deploy message on push
+      uses: appleboy/telegram-action@master
+      with:
+        to: ${{ vars.TELEGRAM_DEPLOY_CHANNEL_ID }}
+        token: ${{ secrets.TELEGRAM_TOKEN }}
+        message: |
+          🚀 STARTED DEPLOY
+          Repository: ${{ github.repository }}
+          Autor: ${{ github.actor }}
+          Commit: ${{ github.event.commits[0].message }}
+          Branch: ${{ github.ref_name }}
+          Archivos modificados: ${{ steps.changed_files.outputs.count }}
+          ${{ steps.changed_files.outputs.list }}
+
+    - name: sync files
+      uses: SamKirkland/FTP-Deploy-Action@4.3.3
+      with:
+        server: ${{vars.FTP_SERVER}}
+        username: ${{vars.FTP_USERNAME_DEVEL}}
+        password: ${{secrets.FTP_PASSWORD_DEVEL}}
+        exclude: |
+          **/.git*
+          **/.git*/**
+          **/node_modules/**
+          **/vendor/**
+
+    - name: send telegram message on success
+      if: success()
+      uses: appleboy/telegram-action@master
+      with:
+        to: ${{ vars.TELEGRAM_DEPLOY_CHANNEL_ID }}
+        token: ${{ secrets.TELEGRAM_TOKEN }}
+        message: |
+          ✅ FINISHED DEPLOY
+          Repository: ${{ github.repository }}
+          Autor: ${{ github.actor }}
+          Commit: ${{ github.event.commits[0].message }}
+          Branch: ${{ github.ref_name }}
+          Archivos modificados: ${{ steps.changed_files.outputs.count }}
+          ${{ steps.changed_files.outputs.list }}
+          Ver cambios: https://github.com/${{ github.repository }}/commit/${{github.sha}}
+
+    - name: send telegram message on failure
+      if: failure()
+      uses: appleboy/telegram-action@master
+      with:
+        to: ${{ vars.TELEGRAM_DEPLOY_CHANNEL_ID }}
+        token: ${{ secrets.TELEGRAM_TOKEN }}
+        message: |
+          ❌ FAILED DEPLOY
+          Repository: ${{ github.repository }}
+          Autor: ${{ github.actor }}
+          Commit: ${{ github.event.commits[0].message }}
+          Branch: ${{ github.ref_name }}
+          Ver detalles: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}

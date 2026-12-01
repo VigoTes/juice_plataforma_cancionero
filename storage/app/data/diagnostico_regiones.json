@@ -1,0 +1,90 @@
+[
+    {
+        "id": "nacional",
+        "nombre": "Resumen Macroregión Norte",
+        "es_nacional": true,
+        "poblacion_joven": {
+            "total": 1375204,
+            "porcentaje": 23.9
+        },
+        "tasa_informalidad": 82.9,
+        "tasa_ninis": 16.3,
+        "salarios": {
+            "hombre": 1487.5,
+            "mujer": 1006.8,
+            "diferencia": 480.7
+        },
+        "empleo": {
+            "formal": 17.1,
+            "informal": 82.9,
+            "detalle_urbano_informal": 77.8,
+            "detalle_rural_informal": 94.9
+        }
+    },
+    {
+        "id": "cajamarca",
+        "nombre": "Cajamarca",
+        "es_nacional": false,
+        "poblacion_joven": {
+            "total": 374552,
+            "porcentaje": 25.9
+        },
+        "tasa_informalidad": 92.7,
+        "tasa_ninis": 15.7,
+        "salarios": {
+            "hombre": 1318.4,
+            "mujer": 589.6,
+            "diferencia": 728.8
+        },
+        "empleo": {
+            "formal": 7.3,
+            "informal": 92.7,
+            "detalle_urbano_informal": 85.4,
+            "detalle_rural_informal": 97.3
+        }
+    },
+    {
+        "id": "la-libertad",
+        "nombre": "La Libertad",
+        "es_nacional": false,
+        "poblacion_joven": {
+            "total": 482043,
+            "porcentaje": 22.3
+        },
+        "tasa_informalidad": 77.7,
+        "tasa_ninis": 16,
+        "salarios": {
+            "hombre": 1730.6,
+            "mujer": 1247.2,
+            "diferencia": 483.4
+        },
+        "empleo": {
+            "formal": 22.3,
+            "informal": 77.7,
+            "detalle_urbano_informal": 73.1,
+            "detalle_rural_informal": 95.1
+        }
+    },
+    {
+        "id": "piura",
+        "nombre": "Piura",
+        "es_nacional": false,
+        "poblacion_joven": {
+            "total": 518609,
+            "porcentaje": 23.7
+        },
+        "tasa_informalidad": 78.2,
+        "tasa_ninis": 17.2,
+        "salarios": {
+            "hombre": 1413.6,
+            "mujer": 1183.7,
+            "diferencia": 229.9
+        },
+        "empleo": {
+            "formal": 21.8,
+            "informal": 78.2,
+            "detalle_urbano_informal": 75,
+            "detalle_rural_informal": 92.3
+        }
+    }
+]

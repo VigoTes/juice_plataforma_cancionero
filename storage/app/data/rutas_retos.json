@@ -1,0 +1,579 @@
+[
+  {
+    "id": "reto_general",
+    "nombre": "Reto General: Impulso 30 Días",
+    "descripcion": "En solo 4 semanas ordenamos tu perfil profesional, creamos un CV ganador y te preparamos para postular.",
+    "icono": "fa-rocket",
+    "color_accent": "--red-500",
+    "niveles": [
+      {
+        "nivel": "unico",
+        "insignia": "Base Profesional Lista",
+        "semanas": [
+          {
+            "numero": 1,
+            "titulo_semana": "Semana 1: Ordena tu perfil",
+            "meta": "Tener una base profesional clara.",
+            "dias": [
+              { "dia": 1, "titulo_mision": "Actualizar CV", "objetivo": "Actualiza o crea tu CV en el generador del portal.", "consejo_pro": "Un CV claro y bien estructurado aumenta tus posibilidades desde el primer filtro.", "boton_accion_texto": "Generar CV", "boton_accion_url": "/generador-cv", "boton_accion_tipo": "enlace" },
+              { "dia": 3, "titulo_mision": "Identificar habilidades", "objetivo": "Identifica 3 habilidades que te diferencian.", "consejo_pro": "No solo digas qué haces, di cómo lo haces.", "boton_accion_texto": "Ver Guía", "boton_accion_url": "/recursos/habilidades", "boton_accion_tipo": "enlace" },
+              { "dia": 5, "titulo_mision": "Descarga de CUL", "objetivo": "Descarga tu Certificado Único Laboral (CUL).", "consejo_pro": "Tener este documento listo demuestra profesionalismo ante el reclutador.", "boton_accion_texto": "Descargar CUL", "boton_accion_url": "https://www.empleosperu.gob.pe", "boton_accion_tipo": "descargar" }
+            ]
+          },
+          {
+            "numero": 2,
+            "titulo_semana": "Semana 2: Prepárate para postular",
+            "meta": "Ganar seguridad en entrevistas y postulación.",
+            "dias": [
+              { "dia": 8, "titulo_mision": "Simulador de entrevista", "objetivo": "Realiza el simulador de entrevista del portal.", "consejo_pro": "Practicar te ayuda a manejar los nervios en una entrevista real.", "boton_accion_texto": "Ir al Simulador", "boton_accion_url": "/simulador", "boton_accion_tipo": "simulador" },
+              { "dia": 10, "titulo_mision": "Presentación Personal", "objetivo": "Practica tu presentación de 1 minuto (Video pitch).", "consejo_pro": "Ensaya frente al espejo para mejorar tu lenguaje corporal.", "boton_accion_texto": "Ver Tutorial", "boton_accion_url": "/videoteca", "boton_accion_tipo": "video" },
+              { "dia": 12, "titulo_mision": "Postulación Real", "objetivo": "Postula a 2 oportunidades reales y ajusta tu CV según el puesto.", "consejo_pro": "No envíes el mismo CV a todos. Personalízalo según la oferta.", "boton_accion_texto": "Ver Empleos", "boton_accion_url": "/empleos", "boton_accion_tipo": "enlace" }
+            ]
+          },
+          {
+            "numero": 3,
+            "titulo_semana": "Semana 3: Fortalece tus habilidades",
+            "meta": "Mejorar tu competitividad.",
+            "dias": [
+              { "dia": 15, "titulo_mision": "Capacitación Corta", "objetivo": "Completa al menos 1 curso virtual corto (Excel, Atención o Digital).", "consejo_pro": "Aunque sea un curso corto, demuestra iniciativa y aprendizaje continuo.", "boton_accion_texto": "Ver Cursos", "boton_accion_url": "/cursos", "boton_accion_tipo": "enlace" },
+              { "dia": 17, "titulo_mision": "Videoteca de Entrevistas", "objetivo": "Mira 2 videos sobre entrevistas o comunicación efectiva.", "consejo_pro": "Aprender de expertos te da trucos que no están en los libros.", "boton_accion_texto": "Ver Videos", "boton_accion_url": "/videoteca", "boton_accion_tipo": "video" },
+              { "dia": 19, "titulo_mision": "Correos Formales", "objetivo": "Elabora un ejemplo de correos formales (formato Word).", "consejo_pro": "Un correo bien escrito es la llave que abre la puerta al reclutador.", "boton_accion_texto": "Descargar Plantilla", "boton_accion_url": "/docs/plantilla_correos.docx", "boton_accion_tipo": "descargar" }
+            ]
+          },
+          {
+            "numero": 4,
+            "titulo_semana": "Semana 4: Activa tu red y oportunidades",
+            "meta": "Conectar con el mercado laboral real.",
+            "dias": [
+              { "dia": 22, "titulo_mision": "Evento Presencial", "objetivo": "Asiste a una feria laboral, charla o jornada de reclutamiento.", "consejo_pro": "Muchas oportunidades se consiguen por contacto directo. Participar marca la diferencia.", "boton_accion_texto": "Ver Eventos", "boton_accion_url": "/eventos", "boton_accion_tipo": "enlace" },
+              { "dia": 25, "titulo_mision": "Envío Directo", "objetivo": "Envía tu CV a 3 empresas adicionales y haz seguimiento.", "consejo_pro": "Ser proactivo demuestra interés genuino por la empresa.", "boton_accion_texto": "Bolsa de Trabajo", "boton_accion_url": "/empleos", "boton_accion_tipo": "enlace" }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "administrativa_analitica",
+    "nombre": "Ruta Administrativa y Analítica",
+    "descripcion": "Potencia tu manejo de herramientas digitales y destaca por tu gran capacidad de planificación.",
+    "icono": "fa-file-lines",
+    "color_accent": "--blue-600",
+    "niveles": [
+      {
+        "nivel": "basico",
+        "insignia": "Base Administrativa Activa",
+        "semanas": [
+          {
+            "numero": 1, "titulo_semana": "Semana 1: Ordena tu perfil",
+            "dias": [
+              { "dia": 1, "titulo_mision": "Simulacro inicial", "objetivo": "Realiza el simulador de entrevista.", "consejo_pro": "Conoce tus puntos débiles antes de la entrevista real.", "boton_accion_texto": "Ir al Simulador", "boton_accion_url": "/simulador", "boton_accion_tipo": "simulador" },
+              { "dia": 3, "titulo_mision": "CV Administrativo", "objetivo": "Crea tu CV en el generador.", "consejo_pro": "En administración, el diseño limpio y el orden son fundamentales.", "boton_accion_texto": "Generar CV", "boton_accion_url": "/generador-cv", "boton_accion_tipo": "enlace" },
+              { "dia": 5, "titulo_mision": "Perfil Profesional", "objetivo": "Mira 2 videos sobre cómo estructurar tu perfil profesional.", "consejo_pro": "Usa palabras clave que los reclutadores buscan.", "boton_accion_texto": "Ver Videos", "boton_accion_url": "/videoteca", "boton_accion_tipo": "video" }
+            ]
+          },
+          {
+            "numero": 2, "titulo_semana": "Semana 2: Fortalece herramientas digitales",
+            "dias": [
+              { "dia": 8, "titulo_mision": "Excel Básico", "objetivo": "Realiza el curso básico de Excel.", "consejo_pro": "Dominar Excel básico es el requisito mínimo en cualquier oficina.", "boton_accion_texto": "Ver Curso", "boton_accion_url": "/cursos", "boton_accion_tipo": "enlace" },
+              { "dia": 11, "titulo_mision": "Redacción de Correos", "objetivo": "Curso de redacción de correos formales.", "consejo_pro": "Aprende a comunicarte con propiedad desde el primer contacto.", "boton_accion_texto": "Ver Curso", "boton_accion_url": "/cursos", "boton_accion_tipo": "enlace" }
+            ]
+          },
+          {
+            "numero": 3, "titulo_semana": "Semana 3: Conoce el mercado",
+            "dias": [
+              { "dia": 15, "titulo_mision": "Identificar perfiles", "objetivo": "Revisa los perfiles administrativos más demandados.", "consejo_pro": "Alinea tus habilidades con lo que el mercado pide hoy.", "boton_accion_texto": "Ver Perfiles", "boton_accion_url": "/recursos", "boton_accion_tipo": "enlace" }
+            ]
+          },
+          {
+            "numero": 4, "titulo_semana": "Semana 4: Activa tu búsqueda",
+            "dias": [
+              { "dia": 22, "titulo_mision": "Postulación Formal", "objetivo": "Postula a 2 oportunidades y envía correo formal.", "consejo_pro": "El orden y la puntualidad en tu postulación dicen mucho de ti.", "boton_accion_texto": "Ver Empleos", "boton_accion_url": "/empleos", "boton_accion_tipo": "enlace" }
+            ]
+          }
+        ]
+      },
+      {
+        "nivel": "intermedio",
+        "insignia": "Perfil Administrativo Competitivo",
+        "semanas": [
+          {
+            "numero": 1, "titulo_semana": "Semana 1: Optimiza tu perfil",
+            "dias": [
+              { "dia": 1, "titulo_mision": "CV con Logros", "objetivo": "Mejora tu CV incluyendo logros cuantificables.", "consejo_pro": "Hablar de resultados concretos te da mayor autoridad.", "boton_accion_texto": "Editar CV", "boton_accion_url": "/generador-cv", "boton_accion_tipo": "enlace" }
+            ]
+          },
+          {
+            "numero": 2, "titulo_semana": "Semana 2: Especialízate",
+            "dias": [
+              { "dia": 8, "titulo_mision": "Excel Intermedio", "objetivo": "Curso intermedio de Excel o herramientas digitales.", "consejo_pro": "Automatizar tareas básicas te hará destacar en la oficina.", "boton_accion_texto": "Ver Curso", "boton_accion_url": "/cursos", "boton_accion_tipo": "enlace" }
+            ]
+          },
+          {
+            "numero": 3, "titulo_semana": "Semana 3: Estrategia de postulación",
+            "dias": [
+              { "dia": 15, "titulo_mision": "Postulación Alineada", "objetivo": "Postula a 3 oportunidades alineadas a tu perfil.", "consejo_pro": "Investiga a la empresa antes de postular.", "boton_accion_texto": "Ver Empleos", "boton_accion_url": "/empleos", "boton_accion_tipo": "enlace" }
+            ]
+          },
+          {
+            "numero": 4, "titulo_semana": "Semana 4: Posicionamiento",
+            "dias": [
+              { "dia": 22, "titulo_mision": "Feria Laboral", "objetivo": "Participa en una feria laboral presencial.", "consejo_pro": "Lleva varias copias de tu CV y practica tu presentación.", "boton_accion_texto": "Ver Eventos", "boton_accion_url": "/eventos", "boton_accion_tipo": "enlace" }
+            ]
+          }
+        ]
+      },
+      {
+        "nivel": "avanzado",
+        "insignia": "Administrador/a en Acción",
+        "semanas": [
+          {
+            "numero": 1, "titulo_semana": "Semana 1: Posicionamiento estratégico",
+            "dias": [
+              { "dia": 1, "titulo_mision": "CV Estratégico", "objetivo": "Ajusta CV con enfoque en resultados y manejo digital.", "consejo_pro": "Demuestra que puedes manejar equipos y procesos.", "boton_accion_texto": "Editar CV", "boton_accion_url": "/generador-cv", "boton_accion_tipo": "enlace" }
+            ]
+          },
+          {
+            "numero": 2, "titulo_semana": "Semana 2: Expansión de oportunidades",
+            "dias": [
+              { "dia": 8, "titulo_mision": "Postulaciones Senior", "objetivo": "Postula a 4–5 vacantes en sectores privados y públicos.", "consejo_pro": "Busca posiciones de mando medio o analista senior.", "boton_accion_texto": "Ver Empleos", "boton_accion_url": "/empleos", "boton_accion_tipo": "enlace" }
+            ]
+          },
+          {
+            "numero": 3, "titulo_semana": "Semana 3: Networking",
+            "dias": [
+              { "dia": 15, "titulo_mision": "Empresas en Crecimiento", "objetivo": "Identifica empresas en crecimiento y conecta con ellas.", "consejo_pro": "El networking es la herramienta más potente a nivel avanzado.", "boton_accion_texto": "Ver Empresas", "boton_accion_url": "/recursos", "boton_accion_tipo": "enlace" }
+            ]
+          },
+          {
+            "numero": 4, "titulo_semana": "Semana 4: Consolidación",
+            "dias": [
+              { "dia": 22, "titulo_mision": "Ajuste Estratégico", "objetivo": "Evalúa resultados y aplica simulador avanzado.", "consejo_pro": "Cada entrevista fallida es una oportunidad de aprendizaje.", "boton_accion_texto": "Ir al Simulador", "boton_accion_url": "/simulador", "boton_accion_tipo": "simulador" }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+  "id": "social_comercial",
+  "nombre": "Ruta Social y Comercial",
+  "descripcion": "Desarrolla habilidades de comunicación, atención al cliente y efectivas técnicas de ventas.",
+  "icono": "fa-handshake",
+  "color_accent": "--indigo-500",
+  "ajustes_contexto": {
+    "movilidad_baja": "Priorizar oportunidades y búsqueda de empresas dentro del propio distrito.",
+    "conectividad_baja": "Enfatizar la asistencia a ferias laborales presenciales y visitas a oficinas físicas de empleo.",
+    "sin_experience": "Enseñar cómo convertir experiencias comunitarias o apoyos familiares en habilidades comerciales.",
+    "interes_emprendedor_alto": "Sugerir microemprendimientos como ventas por catálogo o comercio digital básico."
+  },
+  "niveles": [
+    {
+      "nivel": "basico",
+      "meta": "Ganar seguridad y herramientas básicas (Tiene motivación, pero necesita estructura y confianza)",
+      "insignia": "Primer Paso Comercial",
+      "semanas": [
+        {
+          "numero": 1,
+          "titulo_semana": "Semana 1 - Construye tu base",
+          "dias": [
+            { "dia": 1, "titulo_mision": "Simulador Inicial", "objetivo": "Realizar el simulador de entrevista para identificar nervios y puntos de mejora.", "consejo_pro": "En lo comercial, la seguridad al hablar es el 50% de la venta. Practica mucho.", "boton_accion_texto": "Iniciar Simulador", "boton_accion_url": "/simulador", "boton_accion_tipo": "simulador" },
+            { "dia": 3, "titulo_mision": "CV Comercial Base", "objetivo": "Crear tu CV en el generador resaltando habilidades de trato con personas.", "consejo_pro": "Usa un lenguaje positivo y entusiasta en tu descripción personal.", "boton_accion_texto": "Generar CV", "boton_accion_url": "/generador-cv", "boton_accion_tipo": "enlace" },
+            { "dia": 5, "titulo_mision": "Atención al Cliente", "objetivo": "Mirar 2 videos de la videoteca sobre técnicas de atención y servicio al cliente.", "consejo_pro": "Aprender a escuchar las necesidades del cliente es la clave para cerrar una venta.", "boton_accion_texto": "Ver Videoteca", "boton_accion_url": "/videoteca/atencion", "boton_accion_tipo": "video" },
+            { "dia": 7, "titulo_mision": "Validación CUL", "objetivo": "Descargar tu Certificado Único Laboral para acreditar tu identidad ante empresas.", "consejo_pro": "Muchos puestos de ventas requieren contratación inmediata; ten tus papeles listos.", "boton_accion_texto": "Descargar CUL", "boton_accion_url": "https://www.empleosperu.gob.pe", "boton_accion_tipo": "descargar" }
+          ]
+        },
+        {
+          "numero": 2,
+          "titulo_semana": "Semana 2 - Mejora tu comunicación",
+          "dias": [
+            { "dia": 9, "titulo_mision": "Comunicación Efectiva", "objetivo": "Completar un curso corto sobre comunicación asertiva y efectiva.", "consejo_pro": "No es solo lo que dices, sino cómo lo dices. Cuida tu tono de voz.", "boton_accion_texto": "Ver Curso", "boton_accion_url": "/cursos/comunicacion", "boton_accion_tipo": "enlace" },
+            { "dia": 11, "titulo_mision": "Presentación (Pitch)", "objetivo": "Practicar tu presentación personal de 1 minuto enfocada en vender tu talento.", "consejo_pro": "Ensaya tu saludo y tu despedida; son los momentos que más recuerda un reclutador.", "boton_accion_texto": "Ver Tutorial Pitch", "boton_accion_url": "/videoteca/pitch", "boton_accion_tipo": "video" },
+            { "dia": 13, "titulo_mision": "Tus 3 Fortalezas", "objetivo": "Identificar y escribir tus 3 principales fortalezas para el trato con el público.", "consejo_pro": "¿Eres paciente, persuasivo o buen negociador? Identifícalo hoy.", "boton_accion_texto": "Guía de Fortalezas", "boton_accion_url": "/recursos/fortalezas", "boton_accion_tipo": "enlace" }
+          ]
+        },
+        {
+          "numero": 3,
+          "titulo_semana": "Semana 3 - Conoce el mercado",
+          "dias": [
+            { "dia": 16, "titulo_mision": "Perfiles Demandados", "objetivo": "Revisar los perfiles más buscados en ventas, servicios o atención en tu región.", "consejo_pro": "El sector retail y de servicios siempre tiene vacantes para gente con buena actitud.", "boton_accion_texto": "Ver Perfiles", "boton_accion_url": "/recursos/perfiles-ventas", "boton_accion_tipo": "enlace" },
+            { "dia": 18, "titulo_mision": "Empresas Locales", "objetivo": "Identificar 3 empresas locales que tengan atención directa al público.", "consejo_pro": "Visita sus locales para ver cómo trabajan sus empleados; aprenderás mucho.", "boton_accion_texto": "Ver Mapa de Empresas", "boton_accion_url": "/recursos/mapa-comercial", "boton_accion_tipo": "enlace" },
+            { "dia": 20, "titulo_mision": "Ajuste Comercial", "objetivo": "Ajustar tu CV resaltando palabras clave como 'atención', 'logros' y 'servicio'.", "consejo_pro": "Haz que tu CV sea visualmente dinámico, como tu personalidad.", "boton_accion_texto": "Actualizar CV", "boton_accion_url": "/generador-cv", "boton_accion_tipo": "enlace" }
+          ]
+        },
+        {
+          "numero": 4,
+          "titulo_semana": "Semana 4 - Activa tu búsqueda",
+          "dias": [
+            { "dia": 23, "titulo_mision": "Postulación 1-2", "objetivo": "Postular a 2 oportunidades reales de ventas o servicio.", "consejo_pro": "No esperes sentado. Si puedes, deja tu CV de forma presencial y con una sonrisa.", "boton_accion_texto": "Ver Empleos", "boton_accion_url": "/empleos", "boton_accion_tipo": "enlace" },
+            { "dia": 26, "titulo_mision": "Feria Laboral", "objetivo": "Participar en una feria laboral o evento de reclutamiento comercial.", "consejo_pro": "Lleva varias copias de tu CV. En las ferias comerciales la rapidez cuenta.", "boton_accion_texto": "Ver Eventos", "boton_accion_url": "/eventos", "boton_accion_tipo": "enlace" },
+            { "dia": 29, "titulo_mision": "Seguimiento", "objetivo": "Hacer seguimiento responsable a las postulaciones de la semana.", "consejo_pro": "Llamar para preguntar por el proceso demuestra interés y persistencia.", "boton_accion_texto": "Ver Mis Postulaciones", "boton_accion_url": "/mis-postulaciones", "boton_accion_tipo": "enlace" }
+          ]
+        }
+      ]
+    },
+    {
+      "nivel": "intermedio",
+      "meta": "Diferenciarse y aumentar oportunidades (Tiene habilidades básicas, necesita estrategia)",
+      "insignia": "Perfil Comercial Competitivo",
+      "semanas": [
+        {
+          "numero": 1,
+          "titulo_semana": "Semana 1 - Optimiza tu perfil",
+          "dias": [
+            { "dia": 1, "titulo_mision": "CV con Logros Medibles", "objetivo": "Añadir resultados numéricos a tu CV (Ej: 'Aumenté ventas en 15%').", "consejo_pro": "En lo comercial, los números hablan más que las palabras. Demuestra tu impacto.", "boton_accion_texto": "Actualizar Logros", "boton_accion_url": "/generador-cv", "boton_accion_tipo": "enlace" },
+            { "dia": 4, "titulo_mision": "Respuestas Estratégicas", "objetivo": "Practicar en el simulador respuestas sobre metas cumplidas y manejo de objeciones.", "consejo_pro": "Prepárate para explicar cómo lograste tus resultados anteriores paso a paso.", "boton_accion_texto": "Ir al Simulador", "boton_accion_url": "/simulador", "boton_accion_tipo": "simulador" },
+            { "dia": 6, "titulo_mision": "Valor Diferencial", "objetivo": "Identificar qué técnica o habilidad te hace único frente a otros vendedores.", "consejo_pro": "¿Eres mejor cerrando ventas o prospectando? Potencia tu fuerte.", "boton_accion_texto": "Guía de Diferenciación", "boton_accion_url": "/recursos/valor-pro", "boton_accion_tipo": "enlace" }
+          ]
+        },
+        {
+          "numero": 2,
+          "titulo_semana": "Semana 2 - Especialización ligera",
+          "dias": [
+            { "dia": 9, "titulo_mision": "Atención Avanzada", "objetivo": "Completar un curso de ventas estratégicas o atención al cliente avanzada.", "consejo_pro": "Aprender sobre psicología del consumidor te dará una ventaja enorme.", "boton_accion_texto": "Ver Curso Pro", "boton_accion_url": "/cursos/ventas-pro", "boton_accion_tipo": "enlace" },
+            { "dia": 11, "titulo_mision": "Técnicas de Negociación", "objetivo": "Aprender técnicas básicas de negociación (ganar-ganar).", "consejo_pro": "Negociar no es imponer, es llegar a un acuerdo que beneficie a ambos.", "boton_accion_texto": "Ver Guía Negociación", "boton_accion_url": "/recursos/negociacion", "boton_accion_tipo": "enlace" },
+            { "dia": 13, "titulo_mision": "Venta Digital", "objetivo": "Mejorar el uso de WhatsApp Business y Excel básico para control de clientes.", "consejo_pro": "Un vendedor ordenado con su base de datos vende el doble.", "boton_accion_texto": "Tutorial WhatsApp Biz", "boton_accion_url": "/videoteca/whatsapp", "boton_accion_tipo": "video" }
+          ]
+        },
+        {
+          "numero": 3,
+          "titulo_semana": "Semana 3 - Estrategia de postulación",
+          "dias": [
+            { "dia": 16, "titulo_mision": "Postulaciones 3.0", "objetivo": "Postular a 3 oportunidades de mayor nivel o con esquema de comisiones.", "consejo_pro": "Investiga la reputación de la empresa antes de postular.", "boton_accion_texto": "Ver Vacantes", "boton_accion_url": "/empleos", "boton_accion_tipo": "enlace" },
+            { "dia": 19, "titulo_mision": "Personalización CV", "objetivo": "Personalizar tu CV según el tipo de cliente que maneja cada empresa.", "consejo_pro": "Si la empresa es de lujo o masiva, tu CV debe hablar ese mismo idioma.", "boton_accion_texto": "Ajustar CV", "boton_accion_url": "/generador-cv", "boton_accion_tipo": "enlace" },
+            { "dia": 21, "titulo_mision": "Investigación Previa", "objetivo": "Investigar a fondo la empresa y sus productos antes de ir a la entrevista.", "consejo_pro": "Sorprende al reclutador demostrando que ya conoces lo que venden.", "boton_accion_texto": "Guía de Investigación", "boton_accion_url": "/recursos/empresa", "boton_accion_tipo": "enlace" }
+          ]
+        },
+        {
+          "numero": 4,
+          "titulo_semana": "Semana 4 - Posicionamiento",
+          "dias": [
+            { "dia": 24, "titulo_mision": "Eventos del Calendario", "objetivo": "Participar en eventos, charlas o ferias comerciales del calendario.", "consejo_pro": "El networking es la herramienta de ventas más poderosa del mundo.", "boton_accion_texto": "Ver Calendario", "boton_accion_url": "/eventos", "boton_accion_tipo": "enlace" },
+            { "dia": 27, "titulo_mision": "Red de Contactos", "objetivo": "Ampliar tu red de contactos profesionales (LinkedIn o similares).", "consejo_pro": "Mantén tu red activa compartiendo noticias de tu sector.", "boton_accion_texto": "Ver Guía Networking", "boton_accion_url": "/recursos/redes", "boton_accion_tipo": "enlace" },
+            { "dia": 30, "titulo_mision": "Ajuste de Estrategia", "objetivo": "Evaluar los resultados de tus postulaciones y ajustar tu CV final.", "consejo_pro": "Si no te llamaron, revisa tu CV. Si fallaste en entrevista, revisa tu pitch.", "boton_accion_texto": "Finalizar Ruta", "boton_accion_url": "/perfil", "boton_accion_tipo": "enlace" }
+          ]
+        }
+      ]
+    },
+    {
+      "nivel": "avanzado",
+      "meta": "Acceder a mejores posiciones o comisiones (Listo/a para destacar en mercado formal)",
+      "insignia": "Embajador/a Comercial",
+      "semanas": [
+        {
+          "numero": 1,
+          "titulo_semana": "Semana 1 - Perfil estratégico",
+          "dias": [
+            { "dia": 1, "titulo_mision": "CV de Resultados", "objetivo": "Enfocar el CV en resultados cuantificables de alto impacto y gestión de carteras.", "consejo_pro": "A este nivel, tu marca personal es tu mayor activo comercial.", "boton_accion_texto": "Optimizar CV", "boton_accion_url": "/generador-cv", "boton_accion_tipo": "enlace" },
+            { "dia": 4, "titulo_mision": "Presentación Pro", "objetivo": "Optimizar tu presentación profesional para puestos de supervisión o cuentas clave.", "consejo_pro": "Demuestra liderazgo y capacidad de guiar equipos comerciales.", "boton_accion_texto": "Ver Tutorial Senior", "boton_accion_url": "/videoteca/senior", "boton_accion_tipo": "video" },
+            { "dia": 6, "titulo_mision": "Sectores de Crecimiento", "objetivo": "Identificar los 3 sectores comerciales con mayor crecimiento en el año.", "consejo_pro": "Muévete hacia donde está el dinero y la expansión tecnológica.", "boton_accion_texto": "Ver Reporte Sectorial", "boton_accion_url": "/recursos/reporte", "boton_accion_tipo": "enlace" }
+          ]
+        },
+        {
+          "numero": 2,
+          "titulo_semana": "Semana 2 - Expansión",
+          "dias": [
+            { "dia": 9, "titulo_mision": "Postulaciones 4-5", "objetivo": "Postular a vacantes en empresas medianas y grandes con esquemas de comisiones atractivos.", "consejo_pro": "Analiza no solo el sueldo, sino el paquete total de beneficios y bonos.", "boton_accion_texto": "Ver Grandes Empresas", "boton_accion_url": "/empleos-top", "boton_accion_tipo": "enlace" },
+            { "dia": 12, "titulo_mision": "Convocatorias Regionales", "objetivo": "Revisar convocatorias comerciales regionales para representación de marca.", "consejo_pro": "Ser representante regional es un gran paso hacia la autonomía comercial.", "boton_accion_texto": "Ver Convocatorias", "boton_accion_url": "/recursos/regionales", "boton_accion_tipo": "enlace" }
+          ]
+        },
+        {
+          "numero": 3,
+          "titulo_semana": "Semana 3 - Networking",
+          "dias": [
+            { "dia": 16, "titulo_mision": "Feria Laboral Pro", "objetivo": "Participar en ferias laborales especializadas o eventos gremiales.", "consejo_pro": "Haz networking con gerentes, no solo con reclutadores.", "boton_accion_texto": "Ver Ferias Pro", "boton_accion_url": "/eventos-pro", "boton_accion_tipo": "enlace" },
+            { "dia": 19, "titulo_mision": "Oficinas de Empleo", "objetivo": "Contactar oficinas de empleo para perfiles ejecutivos o comerciales senior.", "consejo_pro": "Aprovecha los servicios de intermediación laboral gratuita del estado.", "boton_accion_texto": "Ver Contactos", "boton_accion_url": "/recursos/oficinas", "boton_accion_tipo": "enlace" },
+            { "dia": 21, "titulo_mision": "Redes Profesionales", "objetivo": "Conectar con empresas estratégicas a través de redes profesionales.", "consejo_pro": "Un mensaje directo bien redactado puede saltarse meses de procesos.", "boton_accion_texto": "Guía de Contacto", "boton_accion_url": "/recursos/mensajes", "boton_accion_tipo": "enlace" }
+          ]
+        },
+        {
+          "numero": 4,
+          "titulo_semana": "Semana 4 - Consolidación",
+          "dias": [
+            { "dia": 24, "titulo_mision": "Simulador Avanzado", "objetivo": "Realizar simulador de entrevista avanzado enfocado en cierre y metas.", "consejo_pro": "Prepárate para defender tus números y tu metodología de trabajo.", "boton_accion_texto": "Iniciar Simulador Pro", "boton_accion_url": "/simulador-pro", "boton_accion_tipo": "simulador" },
+            { "dia": 27, "titulo_mision": "Evaluación de Ofertas", "objetivo": "Evaluar ofertas laborales analizando contrato, condiciones y proyección.", "consejo_pro": "Elige la oferta que te dé estabilidad pero también retos de crecimiento.", "boton_accion_texto": "Guía de Negociación Salarial", "boton_accion_url": "/recursos/negociar-sueldo", "boton_accion_tipo": "enlace" },
+            { "dia": 30, "titulo_mision": "Estrategia Final", "objetivo": "Ajustar tu estrategia de búsqueda según el feedback del mercado.", "consejo_pro": "La mejora continua es lo que te mantiene en la cima del sector comercial.", "boton_accion_texto": "Finalizar Proceso", "boton_accion_url": "/dashboard", "boton_accion_tipo": "enlace" }
+          ]
+        }
+      ]
+    }
+  ]
+},
+  {
+  "id": "tecnica_operativa",
+  "nombre": "Ruta Técnica-Operativa",
+  "descripcion": "Identifica los sectores técnicos con más demanda, enfócate en la práctica y certifica tu talento.",
+  "icono": "fa-gear",
+  "color_accent": "--teal-500",
+  "ajustes_contexto": {
+    "educacion_secundaria": "Priorizar formación técnica corta (CETPRO) para inserción rápida.",
+    "experiencia_informal": "Enseñar cómo convertir tareas manuales en competencias medibles (Ej: 'Mantenimiento preventivo').",
+    "movilidad_alta": "Mostrar oportunidades y empresas industriales fuera del distrito.",
+    "conectividad_baja": "Priorizar el uso de mapas físicos y visitas a oficinas de empleo."
+  },
+  "niveles": [
+    {
+      "nivel": "basico",
+      "meta": "Fortalecer habilidades básicas y orientar formación (Tiene interés práctico, pero necesita base técnica)",
+      "insignia": "Base Técnica en Construcción",
+      "semanas": [
+        {
+          "numero": 1,
+          "titulo_semana": "Semana 1 - Define tu área técnica",
+          "dias": [
+            { "dia": 1, "titulo_mision": "Perfiles Demandados", "objetivo": "Revisar los perfiles técnicos más buscados en tu región (Construcción, Minería, Logística, etc.).", "consejo_pro": "No elijas solo por el sueldo, elige un sector que tenga demanda constante en tu zona.", "boton_accion_texto": "Ver Perfiles Regionales", "boton_accion_url": "/recursos/perfiles-tecnicos", "boton_accion_tipo": "enlace" },
+            { "dia": 4, "titulo_mision": "Sectores en Crecimiento", "objetivo": "Identificar 2 sectores industriales que estén contratando personal actualmente.", "consejo_pro": "La agroindustria y la logística son sectores que siempre necesitan personal operativo.", "boton_accion_texto": "Ver Sectores", "boton_accion_url": "/recursos/sectores", "boton_accion_tipo": "enlace" },
+            { "dia": 6, "titulo_mision": "Test Vocacional Extra", "objetivo": "Realizar un test vocacional complementario para asegurar tu especialidad técnica.", "consejo_pro": "Estar seguro de tu área técnica te ahorrará tiempo en capacitaciones innecesarias.", "boton_accion_texto": "Iniciar Test Extra", "boton_accion_url": "/test-complementario", "boton_accion_tipo": "enlace" }
+          ]
+        },
+        {
+          "numero": 2,
+          "titulo_semana": "Semana 2 - Formación base",
+          "dias": [
+            { "dia": 8, "titulo_mision": "Explorar CETPRO", "objetivo": "Ubicar centros de educación técnica productiva o institutos cercanos en el mapa.", "consejo_pro": "Un certificado de un CETPRO tiene mucho peso para empresas que buscan operarios.", "boton_accion_texto": "Ver Mapa de Institutos", "boton_accion_url": "/mapa-cetpro", "boton_accion_tipo": "enlace" },
+            { "dia": 11, "titulo_mision": "Cursos Técnicos Cortos", "objetivo": "Revisar la lista de cursos técnicos de corta duración (3 a 6 meses).", "consejo_pro": "Especializarte en algo pequeño (como soldadura o electricidad) te hace empleable rápido.", "boton_accion_texto": "Ver Cursos Cortos", "boton_accion_url": "/recursos/cursos-tecnicos", "boton_accion_tipo": "enlace" },
+            { "dia": 13, "titulo_mision": "Digitalización Técnica", "objetivo": "Fortalecer habilidades digitales básicas aplicadas al trabajo (uso de correo y WhatsApp formal).", "consejo_pro": "Muchos jefes de planta hoy envían instrucciones por WhatsApp; saber responder profesionalmente cuenta.", "boton_accion_texto": "Guía de Comunicación", "boton_accion_url": "/recursos/digital-base", "boton_accion_tipo": "enlace" }
+          ]
+        },
+        {
+          "numero": 3,
+          "titulo_semana": "Semana 3 - Construye tu perfil laboral",
+          "dias": [
+            { "dia": 15, "titulo_mision": "CV con Enfoque Técnico", "objetivo": "Crear tu CV resaltando tus habilidades manuales y herramientas que conoces.", "consejo_pro": "A los reclutadores técnicos les importa más qué sabes hacer que dónde estudiaste.", "boton_accion_texto": "Generar CV Técnico", "boton_accion_url": "/generador-cv", "boton_accion_tipo": "enlace" },
+            { "dia": 18, "titulo_mision": "Descripción de Tareas", "objetivo": "Aprender a describir tareas prácticas realizadas (incluso si fueron en casa o apoyo familiar).", "consejo_pro": "Si ayudaste en un taller mecánico familiar, eso es experiencia técnica. ¡Ponlo!", "boton_accion_texto": "Ver Ejemplos de Tareas", "boton_accion_url": "/recursos/ejemplos-tecnicos", "boton_accion_tipo": "enlace" },
+            { "dia": 20, "titulo_mision": "Entrevistas Técnicas", "objetivo": "Mirar videos en la videoteca sobre cómo son las entrevistas en plantas o talleres.", "consejo_pro": "En estas entrevistas suelen hacerte preguntas sobre cómo resolverías un problema práctico.", "boton_accion_texto": "Ver Videoteca", "boton_accion_url": "/videoteca/tecnica", "boton_accion_tipo": "video" }
+          ]
+        },
+        {
+          "numero": 4,
+          "titulo_semana": "Semana 4 - Primeras postulaciones",
+          "dias": [
+            { "dia": 22, "titulo_mision": "Postulación 1-2", "objetivo": "Postular a tus primeras 2 oportunidades como ayudante o técnico básico.", "consejo_pro": "No tengas miedo de empezar como ayudante; es la mejor forma de aprender el oficio.", "boton_accion_texto": "Ver Empleos", "boton_accion_url": "/empleos", "boton_accion_tipo": "enlace" },
+            { "dia": 25, "titulo_mision": "Feria Laboral", "objetivo": "Participar en una feria laboral o jornada de reclutamiento técnica.", "consejo_pro": "Lleva ropa cómoda pero limpia y tus certificados en un folder ordenado.", "boton_accion_texto": "Ver Eventos", "boton_accion_url": "/eventos", "boton_accion_tipo": "enlace" },
+            { "dia": 28, "titulo_mision": "Bolsa de Trabajo", "objetivo": "Registrar tu perfil completo en las bolsas de trabajo sectoriales.", "consejo_pro": "Mantén tu teléfono activo, las empresas técnicas suelen llamar rápido.", "boton_accion_texto": "Registrar Perfil", "boton_accion_url": "/perfil", "boton_accion_tipo": "enlace" }
+          ]
+        }
+      ]
+    },
+    {
+      "nivel": "intermedio",
+      "meta": "Mejorar competitividad y formalidad (Tiene habilidades técnicas básicas, necesita posicionamiento)",
+      "insignia": "Perfil Técnico Competitivo",
+      "semanas": [
+        {
+          "numero": 1,
+          "titulo_semana": "Semana 1 - Optimiza tu experiencia",
+          "dias": [
+            { "dia": 1, "titulo_mision": "Ajuste de Herramientas", "objetivo": "Actualizar tu CV detallando exactamente qué herramientas y software técnico manejas.", "consejo_pro": "Saber usar un multímetro, una soldadora específica o un software CAD te da puntos extra.", "boton_accion_texto": "Actualizar Herramientas", "boton_accion_url": "/generador-cv", "boton_accion_tipo": "enlace" },
+            { "dia": 4, "titulo_mision": "Resultados Concretos", "objetivo": "Describir tareas pasadas con números (Ej: 'Mantenimiento de 10 motores por semana').", "consejo_pro": "Los jefes de planta aman los números. Demuestra que eres productivo.", "boton_accion_texto": "Ver Guía de Logros", "boton_accion_url": "/recursos/logros-tecnicos", "boton_accion_tipo": "enlace" },
+            { "dia": 6, "titulo_mision": "Seguridad y Equipo", "objetivo": "Practicar respuestas en el simulador sobre seguridad industrial y trabajo en equipo.", "consejo_pro": "En la industria, un error de seguridad cuesta caro. Demuestra que eres responsable.", "boton_accion_texto": "Ir al Simulador", "boton_accion_url": "/simulador", "boton_accion_tipo": "simulador" }
+          ]
+        },
+        {
+          "numero": 2,
+          "titulo_semana": "Semana 2 - Certificación y mejora",
+          "dias": [
+            { "dia": 9, "titulo_mision": "Oportunidades de Certificación", "objetivo": "Identificar qué certificación técnica te falta para subir de nivel salarial.", "consejo_pro": "A veces un examen de certificación de 1 día cambia tu categoría laboral.", "boton_accion_texto": "Ver Certificaciones", "boton_accion_url": "/recursos/certificaciones", "boton_accion_tipo": "enlace" },
+            { "dia": 12, "titulo_mision": "Seguridad Laboral", "objetivo": "Aprender o repasar las normas básicas de seguridad y salud en el trabajo (SST).", "consejo_pro": "Mencionar que conoces las normas SST en la entrevista te hace ver como un profesional.", "boton_accion_texto": "Ver Manual SST", "boton_accion_url": "/docs/manual-sst.pdf", "boton_accion_tipo": "descargar" }
+          ]
+        },
+        {
+          "numero": 3,
+          "titulo_semana": "Semana 3 - Activación laboral",
+          "dias": [
+            { "dia": 16, "titulo_mision": "Postulaciones 3.0", "objetivo": "Postular a 3 oportunidades técnicas de mayor nivel o en empresas industriales.", "consejo_pro": "Investiga qué produce la empresa antes de enviar tu CV.", "boton_accion_texto": "Ver Vacantes Industriales", "boton_accion_url": "/empleos", "boton_accion_tipo": "enlace" },
+            { "dia": 19, "titulo_mision": "Investigación del Sector", "objetivo": "Identificar las 5 empresas más grandes del sector productivo en tu región.", "consejo_pro": "No esperes a que publiquen vacantes. Mira sus páginas de 'Trabaja con nosotros'.", "boton_accion_texto": "Ver Directorio Empresas", "boton_accion_url": "/recursos/directorio", "boton_accion_tipo": "enlace" }
+          ]
+        },
+        {
+          "numero": 4,
+          "titulo_semana": "Semana 4 - Consolidación",
+          "dias": [
+            { "dia": 23, "titulo_mision": "Simulador Técnico", "objetivo": "Realizar el simulador de entrevista con enfoque en resolución de fallas técnicas.", "consejo_pro": "Prepárate para explicar paso a paso cómo arreglaste algo en tu último trabajo.", "boton_accion_texto": "Iniciar Simulador Pro", "boton_accion_url": "/simulador-pro", "boton_accion_tipo": "simulador" },
+            { "dia": 27, "titulo_mision": "Ajuste por Aprendizaje", "objetivo": "Evaluar la retroalimentación de tus entrevistas y ajustar tu CV final.", "consejo_pro": "Si te preguntaron algo que no sabías, investígalo y agrégalo a tu conocimiento.", "boton_accion_texto": "Finalizar Ruta", "boton_accion_url": "/perfil", "boton_accion_tipo": "enlace" }
+          ]
+        }
+      ]
+    },
+    {
+      "nivel": "avanzado",
+      "meta": "Acceder a mejores condiciones laborales (Cuenta con formación o experiencia sólida)",
+      "insignia": "Técnico en Acción",
+      "semanas": [
+        {
+          "numero": 1,
+          "titulo_semana": "Semana 1 - Posicionamiento profesional",
+          "dias": [
+            { "dia": 1, "titulo_mision": "CV de Especialista", "objetivo": "Enfocar el CV en logros técnicos de alto impacto y manejo de maquinaria compleja.", "consejo_pro": "A este nivel, tu valor es tu especialización. No seas un generalista.", "boton_accion_texto": "Optimizar CV", "boton_accion_url": "/generador-cv", "boton_accion_tipo": "enlace" },
+            { "dia": 4, "titulo_mision": "Bolsas Sectoriales", "objetivo": "Actualizar tu perfil en bolsas de trabajo específicas de minería, energía o industria.", "consejo_pro": "Las mejores vacantes senior no están en bolsas generales, están en las sectoriales.", "boton_accion_texto": "Ver Bolsas Especializadas", "boton_accion_url": "/recursos/bolsas-pro", "boton_accion_tipo": "enlace" }
+          ]
+        },
+        {
+          "numero": 2,
+          "titulo_semana": "Semana 2 - Expansión estratégica",
+          "dias": [
+            { "dia": 9, "titulo_mision": "Postulaciones 4-5", "objetivo": "Postular a vacantes en empresas medianas y grandes con mejores beneficios.", "consejo_pro": "Busca empresas que ofrezcan línea de carrera y capacitaciones pagadas.", "boton_accion_texto": "Ver Grandes Empresas", "boton_accion_url": "/empleos-top", "boton_accion_tipo": "enlace" },
+            { "dia": 12, "titulo_mision": "Convocatorias Industriales", "objetivo": "Revisar licitaciones o convocatorias industriales regionales.", "consejo_pro": "Saber qué proyectos grandes vienen te ayuda a postular antes que todos.", "boton_accion_texto": "Ver Proyectos Regionales", "boton_accion_url": "/recursos/proyectos", "boton_accion_tipo": "enlace" }
+          ]
+        },
+        {
+          "numero": 3,
+          "titulo_semana": "Semana 3 - Networking técnico",
+          "dias": [
+            { "dia": 16, "titulo_mision": "Cámaras de Comercio", "objetivo": "Consultar en la cámara de comercio local sobre la demanda de técnicos senior.", "consejo_pro": "Hazte visible ante los gremios empresariales de tu rubro.", "boton_accion_texto": "Ver Contactos Gremios", "boton_accion_url": "/recursos/gremios", "boton_accion_tipo": "enlace" },
+            { "dia": 19, "titulo_mision": "Eventos del Sector", "objetivo": "Participar en ferias laborales especializadas (Ej: ExpoMina, Perumin, etc.).", "consejo_pro": "Lleva tarjetas personales o un código QR vinculado a tu perfil digital.", "boton_accion_texto": "Ver Ferias Pro", "boton_accion_url": "/eventos-pro", "boton_accion_tipo": "enlace" }
+          ]
+        },
+        {
+          "numero": 4,
+          "titulo_semana": "Semana 4 - Mejora continua",
+          "dias": [
+            { "dia": 23, "titulo_mision": "Nueva Especialización", "objetivo": "Identificar una nueva tecnología o software de tu rubro para aprender.", "consejo_pro": "La tecnología industrial cambia rápido. No te quedes atrás.", "boton_accion_texto": "Ver Cursos Avanzados", "boton_accion_url": "/cursos/avanzado", "boton_accion_tipo": "enlace" },
+            { "dia": 28, "titulo_mision": "Simulador Avanzado", "objetivo": "Evaluar oportunidades de ascenso o puestos de jefatura de equipo.", "consejo_pro": "Prepárate para liderar a otros. El siguiente paso es ser supervisor.", "boton_accion_texto": "Simulador Liderazgo", "boton_accion_url": "/simulador-liderazgo", "boton_accion_tipo": "simulador" }
+          ]
+        }
+      ]
+    }
+  ]
+},
+  {
+    "id": "emprendimiento",
+    "nombre": "Ruta de Emprendimiento",
+    "descripcion": "Te guiamos para validar tu idea, calcular costos y presentar tu proyecto para ganar capital semilla.",
+    "icono": "fa-lightbulb",
+    "color_accent": "--orange-500",
+    "ajustes_contexto": {
+      "conectividad_baja": "Priorizar mercados locales y venta presencial.",
+      "movilidad_baja": "Sugerir negocio desde casa.",
+      "educacion_secundaria": "Proponer emprendimientos prácticos y de baja inversión.",
+      "perfil_tecnico_emprendedor": "Sugerir emprendimientos productivos (mantenimiento, agroindustria, manufactura)."
+    },
+    "niveles": [
+      {
+        "nivel": "basico",
+        "meta": "Clarificar idea y validar si es viable (Tiene idea o interés, pero no está estructurada)",
+        "insignia": "Idea en Acción",
+        "semanas": [
+          {
+            "numero": 1,
+            "titulo_semana": "Semana 1 - Define tu idea",
+            "dias": [
+              { "dia": 1, "titulo_mision": "Problema y Solución", "objetivo": "Responder: ¿Qué problema específico resuelve tu idea?", "consejo_pro": "Si solucionas un 'dolor' real de las personas, tienes un negocio con futuro.", "boton_accion_texto": "Descargar Guía de Ideación", "boton_accion_url": "/recursos/guia-idea", "boton_accion_tipo": "descargar" },
+              { "dia": 3, "titulo_mision": "Cliente Ideal", "objetivo": "Definir quién es la persona que pagaría por tu producto o servicio.", "consejo_pro": "No le vendes a todos. Define edad, ubicación y gustos de tu comprador.", "boton_accion_texto": "Ver Perfil de Cliente", "boton_accion_url": "/recursos/cliente-ideal", "boton_accion_tipo": "enlace" },
+              { "dia": 5, "titulo_mision": "Análisis de Competencia", "objetivo": "Identificar 3 negocios similares en tu zona o comunidad.", "consejo_pro": "Observa qué hacen bien y en qué puedes ser mejor tú.", "boton_accion_texto": "Mapa de Negocios", "boton_accion_url": "/mapa-local", "boton_accion_tipo": "enlace" }
+            ]
+          },
+          {
+            "numero": 2,
+            "titulo_semana": "Semana 2 - Costos y precios",
+            "dias": [
+              { "dia": 8, "titulo_mision": "Calculadora Básica", "objetivo": "Utilizar la calculadora básica para identificar costos de materiales.", "consejo_pro": "No olvides incluir el costo de tu propio tiempo en el precio final.", "boton_accion_texto": "Abrir Calculadora", "boton_accion_url": "/herramientas/calculadora-basica", "boton_accion_tipo": "enlace" },
+              { "dia": 10, "titulo_mision": "Fijos vs Variables", "objetivo": "Separar los gastos que pagas siempre de los que dependen de la venta.", "consejo_pro": "Tener claros tus costos fijos te ayudará a no perder dinero.", "boton_accion_texto": "Ver Video Tutorial", "boton_accion_url": "/videoteca/costos", "boton_accion_tipo": "video" },
+              { "dia": 12, "titulo_mision": "Precio Preliminar", "objetivo": "Definir un precio de venta inicial basado en tus costos.", "consejo_pro": "Compara tu precio con el del mercado para ver si eres competitivo.", "boton_accion_texto": "Definir Precio", "boton_accion_url": "/herramientas/precios", "boton_accion_tipo": "enlace" }
+            ]
+          },
+          {
+            "numero": 3,
+            "titulo_semana": "Semana 3 - Formalización básica",
+            "dias": [
+              { "dia": 15, "titulo_mision": "Guía de Formalización", "objetivo": "Revisar la mini guía sobre los pasos para ser un negocio formal.", "consejo_pro": "La formalización te permite acceder a créditos y vender a otras empresas.", "boton_accion_texto": "Descargar Mini Guía", "boton_accion_url": "/docs/guia-formalizacion.pdf", "boton_accion_tipo": "descargar" },
+              { "dia": 17, "titulo_mision": "Régimen Tributario", "objetivo": "Identificar qué régimen de SUNAT te conviene más.", "consejo_pro": "El Nuevo RUS es ideal para pequeños negocios que recién empiezan.", "boton_accion_texto": "Ver Regímenes", "boton_accion_url": "/recursos/sunat", "boton_accion_tipo": "enlace" },
+              { "dia": 19, "titulo_mision": "Evaluación de RUC", "objetivo": "Evaluar si ya es momento de tramitar tu RUC como persona natural.", "consejo_pro": "Si ya vas a vender de forma constante, el RUC te da seriedad.", "boton_accion_texto": "Guía de RUC", "boton_accion_url": "/recursos/tramite-ruc", "boton_accion_tipo": "enlace" }
+            ]
+          },
+          {
+            "numero": 4,
+            "titulo_semana": "Semana 4 - Primer paso real",
+            "dias": [
+              { "dia": 22, "titulo_mision": "Prueba Piloto", "objetivo": "Realizar una pequeña venta de prueba a un conocido o vecino.", "consejo_pro": "El objetivo no es ganar mucho dinero hoy, sino validar si el producto gusta.", "boton_accion_texto": "Registrar Venta", "boton_accion_url": "/herramientas/ventas", "boton_accion_tipo": "enlace" },
+              { "dia": 25, "titulo_mision": "Recoger Feedback", "objetivo": "Preguntar al cliente qué le pareció el producto y el precio.", "consejo_pro": "Escucha las críticas, son la mejor forma de mejorar tu idea.", "boton_accion_texto": "Formulario Feedback", "boton_accion_url": "/docs/encuesta.docx", "boton_accion_tipo": "descargar" },
+              { "dia": 28, "titulo_mision": "Ajuste Final", "objetivo": "Hacer cambios en el producto o servicio según lo aprendido.", "consejo_pro": "Un buen emprendedor se adapta rápido a lo que el cliente pide.", "boton_accion_texto": "Actualizar Idea", "boton_accion_url": "/perfil-negocio", "boton_accion_tipo": "enlace" }
+            ]
+          }
+        ]
+      },
+      {
+        "nivel": "intermedio",
+        "meta": "Ordenar y profesionalizar (Ya vende o tiene estructura básica)",
+        "insignia": "Emprendedor/a en Crecimiento",
+        "semanas": [
+          {
+            "numero": 1,
+            "titulo_semana": "Semana 1 - Modelo de negocio",
+            "dias": [
+              { "dia": 1, "titulo_mision": "Plan de Negocio Simple", "objetivo": "Completar el esquema del Business Model Canvas (Simple).", "consejo_pro": "Visualizar todo tu negocio en una hoja te ayuda a no olvidar detalles clave.", "boton_accion_texto": "Descargar Canvas", "boton_accion_url": "/docs/canvas.pdf", "boton_accion_tipo": "descargar" },
+              { "dia": 4, "titulo_mision": "Propuesta de Valor", "objetivo": "Definir claramente qué te hace diferente a tu competencia.", "consejo_pro": "Tu valor puede ser la rapidez, la calidad o el trato personalizado.", "boton_accion_texto": "Definir Valor", "boton_accion_url": "/recursos/valor", "boton_accion_tipo": "enlace" },
+              { "dia": 6, "titulo_mision": "Canales de Venta", "objetivo": "Identificar por qué medios llegarás a tus clientes (RRSS, físico, etc.).", "consejo_pro": "No intentes estar en todos lados. Elige donde esté tu público.", "boton_accion_texto": "Ver Canales Digitales", "boton_accion_url": "/recursos/canales", "boton_accion_tipo": "enlace" }
+            ]
+          },
+          {
+            "numero": 2,
+            "titulo_semana": "Semana 2 - Formalización",
+            "dias": [
+              { "dia": 9, "titulo_mision": "Regímenes (RUS, RER)", "objetivo": "Comparar los beneficios de estar en el RUS o el RER.", "consejo_pro": "Analiza cuántas facturas o boletas planeas emitir al mes.", "boton_accion_texto": "Comparar Regímenes", "boton_accion_url": "/recursos/regimenes", "boton_accion_tipo": "enlace" },
+              { "dia": 11, "titulo_mision": "Emisión de Comprobantes", "objetivo": "Evaluar el sistema para emitir boletas de venta electrónicas.", "consejo_pro": "Dar boleta genera confianza y ayuda a llevar tus cuentas en orden.", "boton_accion_texto": "Guía Facturación", "boton_accion_url": "/recursos/boletas", "boton_accion_tipo": "enlace" },
+              { "dia": 13, "titulo_mision": "Licencia Municipal", "objetivo": "Identificar los requisitos de la licencia de funcionamiento en tu zona.", "consejo_pro": "Evita multas y cierres informándote en tu municipalidad.", "boton_accion_texto": "Requisitos Municipales", "boton_accion_url": "/recursos/licencia", "boton_accion_tipo": "enlace" }
+            ]
+          },
+          {
+            "numero": 3,
+            "titulo_semana": "Semana 3 - Finanzas",
+            "dias": [
+              { "dia": 16, "titulo_mision": "Calculadora Detallada", "objetivo": "Usar la calculadora avanzada para incluir depreciación y servicios.", "consejo_pro": "Llevar las finanzas al detalle es lo que separa un hobby de una empresa.", "boton_accion_texto": "Abrir Calculadora Pro", "boton_accion_url": "/herramientas/calculadora-pro", "boton_accion_tipo": "enlace" },
+              { "dia": 18, "titulo_mision": "Margen Real", "objetivo": "Calcular cuánto te queda líquido después de todos los gastos.", "consejo_pro": "Tu ganancia debe permitirte reinvertir en el negocio.", "boton_accion_texto": "Calcular Margen", "boton_accion_url": "/herramientas/margen", "boton_accion_tipo": "enlace" },
+              { "dia": 20, "titulo_mision": "Meta de Ventas", "objetivo": "Establecer una meta numérica de ventas para el próximo mes.", "consejo_pro": "Sin metas no hay crecimiento. Ponte un número y ve por él.", "boton_accion_texto": "Establecer Meta", "boton_accion_url": "/herramientas/metas", "boton_accion_tipo": "enlace" }
+            ]
+          },
+          {
+            "numero": 4,
+            "titulo_semana": "Semana 4 - Crecimiento",
+            "dias": [
+              { "dia": 23, "titulo_mision": "Programas Estatales", "objetivo": "Revisar el directorio de programas de apoyo al emprendimiento.", "consejo_pro": "Existen muchas ferias y capacitaciones gratuitas del estado.", "boton_accion_texto": "Ver Directorio", "boton_accion_url": "/recursos/programas", "boton_accion_tipo": "enlace" },
+              { "dia": 26, "titulo_mision": "Capital Semilla", "objetivo": "Identificar concursos de capital semilla activos.", "consejo_pro": "Prepara tu historia y tus números, los concursos buscan proyectos ordenados.", "boton_accion_texto": "Ver Convocatorias", "boton_accion_url": "/recursos/fondos", "boton_accion_tipo": "enlace" },
+              { "dia": 28, "titulo_mision": "Borrador Postulación", "objetivo": "Preparar los documentos básicos para postular a un fondo.", "consejo_pro": "Ten siempre a la mano tu resumen de ventas y plan de negocio.", "boton_accion_texto": "Descargar Checklist", "boton_accion_url": "/docs/postulacion.docx", "boton_accion_tipo": "descargar" }
+            ]
+          }
+        ]
+      },
+      {
+        "nivel": "avanzado",
+        "meta": "Escalar o formalizar completamente (Tiene ventas activas o negocio en marcha)",
+        "insignia": "Emprendimiento Consolidado",
+        "semanas": [
+          {
+            "numero": 1,
+            "titulo_semana": "Semana 1 - Optimización",
+            "dias": [
+              { "dia": 1, "titulo_mision": "Rentabilidad Real", "objetivo": "Analizar qué productos te dejan más dinero y cuáles menos.", "consejo_pro": "A veces vender menos de lo más rentable es mejor que vender mucho de lo barato.", "boton_accion_texto": "Analizar Rentabilidad", "boton_accion_url": "/herramientas/rentabilidad", "boton_accion_tipo": "enlace" },
+              { "dia": 4, "titulo_mision": "Precios Estratégicos", "objetivo": "Ajustar precios según temporadas o combos de productos.", "consejo_pro": "Usa la psicología de precios para incentivar compras más grandes.", "boton_accion_texto": "Ver Estrategias", "boton_accion_url": "/recursos/precios-pro", "boton_accion_tipo": "enlace" }
+            ]
+          },
+          {
+            "numero": 2,
+            "titulo_semana": "Semana 2 - Formalización avanzada",
+            "dias": [
+              { "dia": 9, "titulo_mision": "Cambio de Régimen", "objetivo": "Evaluar si te toca pasar al Régimen MYPE o General.", "consejo_pro": "Crecer implica nuevas responsabilidades, pero también mayores beneficios.", "boton_accion_texto": "Consultar Especialista", "boton_accion_url": "/contacto/asesor", "boton_accion_tipo": "enlace" },
+              { "dia": 12, "titulo_mision": "Libros Contables", "objetivo": "Ordenar tus registros de compras y ventas de forma profesional.", "consejo_pro": "El orden contable es la llave para socios e inversionistas.", "boton_accion_texto": "Descargar Formatos", "boton_accion_url": "/docs/libros.xlsx", "boton_accion_tipo": "descargar" }
+            ]
+          },
+          {
+            "numero": 3,
+            "titulo_semana": "Semana 3 - Financiamiento",
+            "dias": [
+              { "dia": 16, "titulo_mision": "Postular a Concurso", "objetivo": "Enviar postulación formal a un fondo de capital semilla.", "consejo_pro": "Revisa los requisitos 3 veces antes de enviar.", "boton_accion_texto": "Ir a Convocatoria", "boton_accion_url": "/recursos/concursos", "boton_accion_tipo": "enlace" },
+              { "dia": 19, "titulo_mision": "Pitch de Negocio", "objetivo": "Preparar una presentación de 3 minutos para inversionistas.", "consejo_pro": "Muestra pasión, pero sobre todo muestra tus números de venta.", "boton_accion_texto": "Ver Tutorial Pitch", "boton_accion_url": "/videoteca/pitch-pro", "boton_accion_tipo": "video" }
+            ]
+          },
+          {
+            "numero": 4,
+            "titulo_semana": "Semana 4 - Expansión",
+            "dias": [
+              { "dia": 23, "titulo_mision": "Nuevos Mercados", "objetivo": "Evaluar vender en otras zonas u otras ciudades.", "consejo_pro": "La expansión debe ser planeada para no descuidar tu mercado actual.", "boton_accion_texto": "Guía de Expansión", "boton_accion_url": "/recursos/expansion", "boton_accion_tipo": "enlace" },
+              { "dia": 26, "titulo_mision": "Presencia Digital Pro", "objetivo": "Fortalecer tu e-commerce o catálogo digital profesional.", "consejo_pro": "Si no estás en internet con una buena imagen, no existes para el mundo.", "boton_accion_texto": "Mejorar Web/RRSS", "boton_accion_url": "/herramientas/digital-pro", "boton_accion_tipo": "enlace" }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]
