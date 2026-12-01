@@ -96,7 +96,7 @@ class Cancion extends MaracModel
 
   public function sePuedeVerEnWeb(): bool
   {
-    return $this->visible == 1 && $this->versionesVisibles()->exists();
+    return $this->getAttribute('visible') == 1 && $this->versionesVisibles()->exists();
   }
 
   /* ---------------------------- Datos desde el panel ---------------------------- */
@@ -105,7 +105,8 @@ class Cancion extends MaracModel
   {
     $this->titulo = trim((string) $request->titulo);
     $this->estado = $request->estado;
-    $this->visible = $request->visible == 1 ? 1 : 0;
+    // "visible" choca con la propiedad $visible de Eloquent: se usa setAttribute
+    $this->setAttribute('visible', $request->visible == 1 ? 1 : 0);
     $this->descripcion_corta = static::textoONulo($request->descripcion_corta);
     $this->resena = static::textoONulo($request->resena);
     $this->cita = static::textoONulo($request->cita);

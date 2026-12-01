@@ -3,6 +3,7 @@
 namespace App\Console;
 
 use App\Console\Commands\GenerarCodigoHelper;
+use App\Console\Commands\ImportarCanciones;
 use App\Console\Commands\GenerateCrudInvocable;
 use App\Console\Commands\GenerateCrudServerSideRendered;
 use Illuminate\Console\Scheduling\Schedule;
@@ -18,7 +19,8 @@ class Kernel extends ConsoleKernel
   protected $commands = [
     GenerateCrudInvocable::class,
     GenerateCrudServerSideRendered::class,
-    GenerarCodigoHelper::class
+    GenerarCodigoHelper::class,
+    ImportarCanciones::class,
   ];
 
   /**

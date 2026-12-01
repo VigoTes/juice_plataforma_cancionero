@@ -6,7 +6,7 @@
 @endphp
 
 @section('titulo_pagina', 'Cancionero — ' . Configuracion::nombreArtista)
-@section('descripcion', 'El cancionero de ' . Configuracion::nombreArtista . ': escucha cada canción en todas sus versiones, con su letra y acordes.')
+@section('descripcion', Configuracion::nombreArtista . ': cantautor de Trujillo con raíces cajamarquinas. Escucha sus canciones en todas sus versiones, con su letra y acordes.')
 
 @if ($con_portada)
   @section('fondo', $con_portada->getUrlPortada())
@@ -19,7 +19,8 @@
       <p class="portada-listado__artista">{{ Configuracion::nombreArtista }}</p>
       <h1 class="portada-listado__titulo">Cancionero</h1>
       <p class="portada-listado__texto">
-        Cada canción en todas sus versiones, de los primeros demos a la versión final, con su letra y sus acordes.
+        Cantautor multiinstrumentista y productor desde Trujillo, con raíces cajamarquinas. Aquí están sus canciones
+        en todas sus versiones, de los primeros demos a la versión final, con su letra y sus acordes.
       </p>
 
       @if ($canciones->count() > 1)
@@ -61,6 +62,38 @@
       </ul>
       <p class="sin-resultados" id="sin-resultados" hidden>No hay canciones con ese título.</p>
     @endif
+
+    <section class="proyecto" aria-labelledby="sobre-proyecto">
+      <div class="proyecto__contenido">
+        <h2 id="sobre-proyecto" class="proyecto__titulo">Sobre {{ Configuracion::nombreArtista }}</h2>
+        <p class="proyecto__entrada">
+          Cantautor multiinstrumentista y productor, {{ Configuracion::nombreArtista }} hace música desde Trujillo, con raíces
+          cajamarquinas. Sus canciones cruzan el canto popular, la canción latinoamericana y las coplas de carnaval con el indie
+          y los sintetizadores, en una fusión entre lo autóctono y lo tecnológico.
+        </p>
+        <p>
+          Compone desde 2016, de manera artesanal. En 2017 entra a la escena trujillana como baterista y productor de
+          Distensión, banda que serviría de patio de experimentación del sonido. En 2019 presenta por primera vez sus
+          composiciones, y desde entonces ha tocado en diversos lugares de la macrorregión Norte del Perú.
+        </p>
+        <p>
+          Su primer single, <a href="{{ route('public.cancion', 'canto') }}" data-registro="bio_canto">“Canto”</a>, se inspira en
+          las tradiciones del carnaval de Namora, en la provincia de Cajamarca: una copla carnavalesca que habla del derecho a la
+          memoria, de los que ya no están y de lo que aún queda por contar.
+        </p>
+        <p>
+          En esa misma línea, en 2023 creó <a href="https://copleando.pe" target="_blank" rel="noopener" data-registro="copleando">copleando.pe</a>,
+          una plataforma para preservar las coplas de carnaval cajamarquino, patrimonio oral de Cajamarca.
+        </p>
+      </div>
+
+      <ul class="proyecto__datos">
+        <li><span>Desde</span> Trujillo, con raíces en Cajamarca</li>
+        <li><span>Sonido</span> Canto popular, coplas de carnaval, indie y sintetizadores</li>
+        <li><span>Compone desde</span> 2016</li>
+        <li><span>Síguelo en</span> <a href="{{ Configuracion::instagramArtista }}" target="_blank" rel="noopener" data-registro="instagram">Instagram</a></li>
+      </ul>
+    </section>
   </main>
 @endsection
 

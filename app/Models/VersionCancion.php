@@ -71,7 +71,8 @@ class VersionCancion extends MaracModel
     $this->nombre = trim((string) $request->nombre);
     $this->descripcion = trim((string) $request->descripcion) ?: null;
     $this->fecha_grabacion = $request->fecha_grabacion ?: null;
-    $this->visible = $request->visible == 1 ? 1 : 0;
+    // "visible" choca con la propiedad $visible de Eloquent: se usa setAttribute
+    $this->setAttribute('visible', $request->visible == 1 ? 1 : 0);
     $this->es_principal = $request->es_principal == 1 ? 1 : 0;
     $this->orden = (int) ($request->orden ?? 0);
 

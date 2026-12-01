@@ -355,6 +355,74 @@ a {
   color: var(--nube);
 }
 
+/* Sobre el proyecto: franja naranja, como "Sobre la canción" */
+.proyecto {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(15rem, 1fr);
+  column-gap: clamp(2.5rem, 6vw, 6rem);
+  row-gap: 2rem;
+  align-items: start;
+  padding: clamp(3.5rem, 8vw, 6rem) max(var(--margen), (100% - 1100px) / 2);
+  background-color: var(--cielo);
+  color: var(--ocaso);
+}
+
+.proyecto__titulo {
+  margin: 0 0 0.75em;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  line-height: 1.15;
+}
+
+.proyecto__contenido {
+  max-width: 38rem;
+  font-size: 1.125rem;
+}
+
+.proyecto__contenido p + p {
+  margin-top: 1em;
+}
+
+.proyecto__entrada {
+  font-size: 1.3125rem;
+  line-height: 1.45;
+}
+
+.proyecto a {
+  color: var(--poncho-oscuro);
+  font-weight: 700;
+  text-underline-offset: 0.15em;
+}
+
+.proyecto__datos {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--linea-oscura);
+}
+
+.proyecto__datos li {
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--linea-oscura);
+  font-weight: 500;
+}
+
+.proyecto__datos span {
+  display: block;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--poncho-oscuro);
+}
+
+@media (max-width: 960px) {
+  .proyecto {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 /* ==========================================================
    FICHA DE UNA CANCIÓN
    ========================================================== */

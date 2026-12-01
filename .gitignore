@@ -32,3 +32,6 @@ database/database_dni_indexed.rar
 database/database_dni_indexed.sqlite
 # Portadas y MP3 subidos desde el panel del cancionero
 /public/media/*
+
+# MP3 originales para importar con `php artisan cancionero:importar documentacion`
+/documentacion/*.mp3
