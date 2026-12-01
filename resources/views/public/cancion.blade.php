@@ -13,8 +13,9 @@
   // Pestañas que existen para esta canción, en orden
   $pestanas = [];
   if ($resena_html !== '') $pestanas['sobre'] = 'Sobre la canción';
-  if (count($estrofas) > 0) $pestanas['letra'] = 'Letra';
-  if ($cancion->acordes) $pestanas['acordes'] = 'Acordes';
+  // Letra y acordes van en la misma pestaña, con un botón para ver los acordes
+  $hay_acordes = (bool) $cancion->acordes;
+  if (count($estrofas) > 0 || $hay_acordes) $pestanas['letra'] = $hay_acordes ? 'Letra y acordes' : 'Letra';
   $pestana_inicial = array_key_first($pestanas);
 
   $hay_ficha = count($lineas_cita) > 0 || count($creditos) > 0 || $cancion->tonalidad || $cancion->fecha_lanzamiento;
@@ -85,7 +86,7 @@
             <p class="reproductor__ahora" aria-live="polite">
               Suena: <strong id="version-actual">{{ $version_principal->nombre }}</strong>
             </p>
-            <audio id="audio" controls preload="metadata" controlsList="nodownload" src="{{ $version_principal->getUrlAudio() }}">
+            <audio id="audio" controls preload="metadata" src="{{ $version_principal->getUrlAudio() }}">
               Tu navegador no puede reproducir audio. <a href="{{ $version_principal->getUrlAudio() }}">Abre el MP3</a>.
             </audio>
 
@@ -95,9 +96,10 @@
                   @php
                     $meta = array_filter([$version->getDuracionTexto(), $version->getFechaGrabacion()]);
                   @endphp
-                  <li>
+                  <li class="versiones__fila">
                     <button type="button" class="version" data-src="{{ $version->getUrlAudio() }}" data-nombre="{{ $version->nombre }}"
-                      data-version="{{ $version->codVersion }}"
+                      data-version="{{ $version->codVersion }}" data-descarga="{{ $version->getNombreDescarga($cancion->titulo) }}"
+                      data-peso="{{ $version->getPesoTexto() }}"
                       aria-pressed="{{ $version->codVersion == $version_principal->codVersion ? 'true' : 'false' }}">
                       <span class="version__icono" aria-hidden="true"></span>
                       <span>
@@ -108,12 +110,23 @@
                       </span>
                       <span class="version__meta">{!! implode('<br>', array_map('e', $meta)) !!}</span>
                     </button>
+                    <a class="version__descarga" href="{{ $version->getUrlAudio() }}" download="{{ $version->getNombreDescarga($cancion->titulo) }}"
+                      data-registro="descargar_{{ $cancion->slug }}" title="Descargar {{ $version->nombre }} en MP3"
+                      aria-label="Descargar {{ $version->nombre }} en MP3 {{ $version->getPesoTexto() }}">
+                      <span class="icono-descarga" aria-hidden="true"></span>
+                    </a>
                   </li>
                 @endforeach
               </ul>
             @elseif ($version_principal->descripcion)
               <p class="reproductor__ahora" style="margin-top: 0.5rem">{{ $version_principal->descripcion }}</p>
             @endif
+
+            <a class="descargar" id="descargar" href="{{ $version_principal->getUrlAudio() }}"
+              download="{{ $version_principal->getNombreDescarga($cancion->titulo) }}" data-registro="descargar_{{ $cancion->slug }}">
+              <span class="icono-descarga" aria-hidden="true"></span>
+              <span>Descargar MP3 <span class="descargar__detalle" id="descargar-detalle">· {{ $version_principal->nombre }}{{ $version_principal->getPesoTexto() ? ' · ' . $version_principal->getPesoTexto() : '' }}</span></span>
+            </a>
           </div>
         @endif
 
@@ -165,22 +178,34 @@
 
           @if (isset($pestanas['letra']))
             <div class="panel" id="letra" role="tabpanel" aria-labelledby="pestana-letra" tabindex="0">
-              <h2 class="panel__titulo">Letra</h2>
-              <div class="letra__texto">
-                @foreach ($estrofas as $estrofa)
-                  <p>{!! implode("<br>\n", array_map('e', $estrofa)) !!}</p>
-                @endforeach
-              </div>
-            </div>
-          @endif
+              <h2 class="panel__titulo">{{ $pestanas['letra'] }}</h2>
 
-          @if (isset($pestanas['acordes']))
-            <div class="panel" id="acordes" role="tabpanel" aria-labelledby="pestana-acordes" tabindex="0">
-              <h2 class="panel__titulo">Acordes</h2>
-              @if ($cancion->tonalidad)
-                <p class="acordes__tono">Tonalidad: {{ $cancion->tonalidad }}</p>
+              @if ($hay_acordes && count($estrofas) > 0)
+                <div class="letra__controles">
+                  <button type="button" class="interruptor" id="ver-acordes" aria-pressed="false" data-registro="ver_acordes" hidden>
+                    <span class="interruptor__pista" aria-hidden="true"></span>
+                    Ver acordes
+                  </button>
+                  @if ($cancion->tonalidad)
+                    <span class="letra__tono">Tonalidad: {{ $cancion->tonalidad }}</span>
+                  @endif
+                </div>
+              @elseif ($hay_acordes && $cancion->tonalidad)
+                <p class="letra__tono">Tonalidad: {{ $cancion->tonalidad }}</p>
               @endif
-              <pre class="acordes">{{ $cancion->acordes }}</pre>
+
+              @if (count($estrofas) > 0)
+                <div class="letra__texto" id="vista-letra">
+                  @foreach ($estrofas as $estrofa)
+                    <p>{!! implode("<br>\n", array_map('e', $estrofa)) !!}</p>
+                  @endforeach
+                </div>
+              @endif
+
+              @if ($hay_acordes)
+                {{-- Sin JS se ven la letra y los acordes, uno debajo del otro --}}
+                <pre class="acordes" id="vista-acordes" @if (count($estrofas) > 0) data-alternable @endif>{!! \App\Utils\TextoCancion::acordesAHtml($cancion->acordes) !!}</pre>
+              @endif
             </div>
           @endif
         </div>
@@ -270,6 +295,16 @@
           });
           audio.src = boton.getAttribute('data-src');
           actual.textContent = boton.getAttribute('data-nombre');
+
+          // El botón "Descargar MP3" baja la versión que está sonando
+          var descargar = document.getElementById('descargar');
+          if (descargar) {
+            var peso = boton.getAttribute('data-peso');
+            descargar.href = boton.getAttribute('data-src');
+            descargar.setAttribute('download', boton.getAttribute('data-descarga'));
+            document.getElementById('descargar-detalle').textContent =
+              '· ' + boton.getAttribute('data-nombre') + (peso ? ' · ' + peso : '');
+          }
           var promesa = audio.play();
           if (promesa && promesa.catch) promesa.catch(function() {});
         });
@@ -287,7 +322,35 @@
         });
       }
 
-      // ---------- Pestañas: Sobre la canción / Letra / Acordes ----------
+      // ---------- Interruptor "Ver acordes": alterna entre la letra sola y la letra con acordes ----------
+      var interruptor = document.getElementById('ver-acordes');
+      var vistaLetra = document.getElementById('vista-letra');
+      var vistaAcordes = document.getElementById('vista-acordes');
+      var CLAVE_ACORDES = 'cancionero_ver_acordes';
+
+      function verAcordes(activo) {
+        if (!interruptor) return;
+        interruptor.setAttribute('aria-pressed', activo ? 'true' : 'false');
+        vistaLetra.hidden = activo;
+        vistaAcordes.hidden = !activo;
+        try {
+          localStorage.setItem(CLAVE_ACORDES, activo ? '1' : '0');
+        } catch (e) {}
+      }
+
+      if (interruptor && vistaLetra && vistaAcordes) {
+        interruptor.hidden = false;
+        var preferido = false;
+        try {
+          preferido = localStorage.getItem(CLAVE_ACORDES) === '1'; // recuerda la elección de quien toca
+        } catch (e) {}
+        verAcordes(preferido || location.hash === '#acordes');
+        interruptor.addEventListener('click', function() {
+          verAcordes(interruptor.getAttribute('aria-pressed') !== 'true');
+        });
+      }
+
+      // ---------- Pestañas: Sobre la canción / Letra y acordes ----------
       var lista = document.querySelector('.pestanas');
       if (!lista) return;
 
@@ -324,6 +387,10 @@
       // Enlace "Sobre la canción · Letra · Acordes" o #letra en la URL: abre esa pestaña
       function abrirSegunHash() {
         var id = location.hash.replace('#', '');
+        if (id === 'acordes') {
+          id = 'letra';
+          verAcordes(true);
+        }
         var pestana = document.getElementById('pestana-' + id);
         if (pestana) activar(pestana, false);
       }

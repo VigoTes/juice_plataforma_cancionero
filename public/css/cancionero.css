@@ -712,6 +712,122 @@ a {
   }
 }
 
+/* Fila de versión: escuchar + descargar */
+.versiones__fila {
+  display: flex;
+  align-items: stretch;
+}
+
+.versiones__fila .version {
+  flex: 1;
+  min-width: 0;
+}
+
+.version__descarga {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 3rem;
+  color: var(--nube);
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.version__descarga:focus-visible,
+.version__descarga:active {
+  color: var(--cielo);
+  outline-offset: -3px;
+}
+
+@media (hover: hover) {
+  .version__descarga:hover {
+    color: var(--cielo);
+    background-color: rgba(251, 238, 219, 0.08);
+  }
+}
+
+/* Flecha de descarga dibujada con CSS: flecha hacia abajo sobre una bandeja */
+.icono-descarga {
+  position: relative;
+  display: inline-block;
+  width: 1em;
+  height: 1.1em;
+  flex-shrink: 0;
+  /* el palo de la flecha */
+  background: linear-gradient(currentColor, currentColor) center 0 / 2px 0.7em no-repeat;
+}
+
+.icono-descarga::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 0.5em;
+  height: 0.5em;
+  margin-left: -0.25em;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(0.15em) rotate(45deg);
+}
+
+.icono-descarga::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 0.35em;
+  border: 2px solid currentColor;
+  border-top: 0;
+}
+
+/* Botón principal de descarga, bajo el reproductor */
+.descargar {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65em;
+  min-height: 2.75rem;
+  margin-top: 1rem;
+  padding: 0.5rem 1.15rem;
+  border: 1px solid rgba(251, 238, 219, 0.28);
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.9375rem;
+  color: var(--vela);
+  text-decoration: none;
+  background-color: rgba(251, 238, 219, 0.06);
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.descargar .icono-descarga {
+  color: var(--cielo);
+}
+
+.descargar__detalle {
+  font-weight: 400;
+  color: var(--nube);
+}
+
+.descargar:focus-visible,
+.descargar:active {
+  border-color: var(--poncho);
+  background-color: var(--poncho);
+}
+
+@media (hover: hover) {
+  .descargar:hover {
+    border-color: var(--poncho);
+    background-color: var(--poncho);
+  }
+
+  .descargar:hover .descargar__detalle,
+  .descargar:hover .icono-descarga {
+    color: var(--vela);
+  }
+}
+
 /* Lista de plataformas (igual que la landing) */
 
 .plataformas {
@@ -982,6 +1098,96 @@ a {
   margin: 0 0 1.5em;
 }
 
+.acordes .acorde {
+  font-weight: 700;
+  color: var(--poncho-oscuro);
+}
+
+/* Controles de la letra: interruptor "Ver acordes" y tonalidad */
+.letra__controles {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.letra__tono {
+  margin: 0 0 1rem;
+  font-weight: 700;
+}
+
+.letra__controles .letra__tono {
+  margin: 0;
+}
+
+.interruptor {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7em;
+  min-height: 2.75rem;
+  padding: 0.35rem 1.1rem 0.35rem 0.5rem;
+  border: 1px solid var(--linea-oscura);
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 700;
+  color: var(--ocaso);
+  background-color: rgba(251, 238, 219, 0.35);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.2s ease;
+}
+
+.interruptor__pista {
+  position: relative;
+  width: 2.5rem;
+  height: 1.4rem;
+  border-radius: 999px;
+  background-color: rgba(42, 33, 70, 0.3);
+  transition: background-color 0.2s ease;
+}
+
+.interruptor__pista::after {
+  content: "";
+  position: absolute;
+  top: 0.2rem;
+  left: 0.2rem;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  background-color: var(--vela);
+  box-shadow: 0 1px 3px rgba(42, 33, 70, 0.35);
+  transition: transform 0.2s ease;
+}
+
+.interruptor[aria-pressed="true"] .interruptor__pista {
+  background-color: var(--poncho);
+}
+
+.interruptor[aria-pressed="true"] .interruptor__pista::after {
+  transform: translateX(1.1rem);
+}
+
+.interruptor:focus-visible {
+  outline-color: var(--ocaso);
+}
+
+@media (hover: hover) {
+  .interruptor:hover {
+    background-color: rgba(251, 238, 219, 0.6);
+  }
+}
+
+/* Sin JS se ven letra y acordes, uno tras otro */
+.letra__texto + .acordes {
+  margin-top: 2rem;
+}
+
+.js .letra__texto[hidden],
+.js .acordes[hidden] {
+  display: none;
+}
+
 /* Acordes: monoespaciado y sin partir líneas, para que el acorde quede sobre su sílaba.
    En celular se desplaza de lado. */
 .acordes {
@@ -1107,6 +1313,7 @@ a {
   .js.is-listo .escuchar > :nth-child(4) { transition-delay: 0.76s; }
   .js.is-listo .escuchar > :nth-child(5) { transition-delay: 0.86s; }
   .js.is-listo .escuchar > :nth-child(6) { transition-delay: 0.96s; }
+  .js.is-listo .escuchar > :nth-child(7) { transition-delay: 1.04s; }
 
   html {
     scroll-behavior: smooth;

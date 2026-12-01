@@ -99,6 +99,23 @@ class VersionCancion extends MaracModel
     return AlmacenCancionero::url($this->archivo);
   }
 
+  /* Nombre con el que se guarda al descargar: "Canto (Demo v19) - Juguito de Maracuyá.mp3" */
+  public function getNombreDescarga(string $titulo_cancion): string
+  {
+    $nombre = $titulo_cancion . ' (' . $this->nombre . ') - ' . \App\Utils\Configuracion::nombreArtista;
+    return trim(preg_replace('#[\\\\/:*?"<>|]+#u', ' ', $nombre)) . '.mp3';
+  }
+
+  /* "4,5 MB" (vacío si el archivo no está en el servidor) */
+  public function getPesoTexto(): string
+  {
+    $ruta = public_path(AlmacenCancionero::CarpetaPublica . '/' . $this->archivo);
+    if (!$this->archivo || !is_file($ruta)) {
+      return '';
+    }
+    return number_format(filesize($ruta) / 1024 / 1024, 1, ',', '') . ' MB';
+  }
+
   public function getDuracionTexto(): string
   {
     return TextoCancion::formatoDuracion($this->duracion_seg);

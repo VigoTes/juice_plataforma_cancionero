@@ -109,6 +109,35 @@ class TextoCancion
     return $creditos;
   }
 
+  /*
+    Acordes: se escapan y las líneas que solo tienen acordes (ej: "DMaj7  Gm  A#",
+    "Em (7mo traste)") se marcan con <span class="acorde"> para resaltarlas.
+  */
+  public static function acordesAHtml(?string $texto): string
+  {
+    $lineas = explode("\n", str_replace(["\r\n", "\r"], "\n", (string) $texto));
+    $html = array_map(function ($linea) {
+      $seguro = e($linea);
+      return static::esLineaDeAcordes($linea) ? '<span class="acorde">' . $seguro . '</span>' : $seguro;
+    }, $lineas);
+    return implode("\n", $html);
+  }
+
+  public static function esLineaDeAcordes(string $linea): bool
+  {
+    $sin_notas = trim(preg_replace('/\([^)]*\)/u', ' ', $linea)); // quita "(7mo traste)"
+    if ($sin_notas === '') {
+      return false;
+    }
+    $acorde = '/^[A-G](#|b)?(maj|Maj|M|min|m|dim|aug|sus|add)?\d*(sus\d*|add\d*|b\d+|#\d+)*(\/[A-G](#|b)?)?$/';
+    foreach (preg_split('/\s+/', $sin_notas) as $token) {
+      if (!preg_match($acorde, $token) && !in_array($token, ['|', '-', 'x2', 'x3', 'x4'])) {
+        return false;
+      }
+    }
+    return true;
+  }
+
   /* 225 → "3:45" */
   public static function formatoDuracion(?int $segundos): string
   {
