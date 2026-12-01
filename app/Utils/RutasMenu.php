@@ -8,25 +8,11 @@ class RutasMenu
   {
     return [
       (object) [
-        'permiso' => Permiso::Entrada_Gestionar,
-        'url' => 'entrada.listar',
-        'label' => 'Entradas',
-        'icon_class' => 'fas fa-list',
-        'module' => 'Entrada',
-      ],
-      (object) [
-        'permiso' => Permiso::Carousel_Gestionar,
-        'url' => 'carousel.listar',
-        'label' => 'Carousel',
-        'icon_class' => 'fas fa-map',
-        'module' => 'Carousel',
-      ],
-      (object) [
-        'permiso' => Permiso::SeccionHero_Gestionar,
-        'url' => 'seccion_hero.listar',
-        'label' => 'Heros',
-        'icon_class' => 'fas fa-image',
-        'module' => 'Entrada',
+        'permiso' => Permiso::Cancion_Gestionar,
+        'url' => 'cancion.listar',
+        'label' => 'Canciones',
+        'icon_class' => 'fas fa-music',
+        'module' => 'Cancionero',
       ],
       (object) [
         'permiso' => Permiso::Usuario_Gestionar,

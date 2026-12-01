@@ -12,8 +12,6 @@ use Illuminate\Support\Carbon;
 
 use App\EstadoContacto;
 use App\Models\ArchivoGeneral;
-use App\Models\Entrada;
-use App\Enums\TipoEntrada;
 use App\Utils\OrigenArchivoGeneral;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Str;
@@ -157,10 +155,6 @@ class JobsController extends Controller
 
     /* En este switch linkeamos el nombre de la funcion obtenido de la bd con la funcion de este controller */
     switch ($job->functionName) {
-      case 'crearEntradasAliados':
-        $this->crearEntradasAliados();
-        break;
-
       default:
         throw new Exception("No se encontró una funcion asociada al job con el nombre " . $job->functionName);
         break;
@@ -190,50 +184,4 @@ class JobsController extends Controller
   /* ************************************************** LISTA DE JOB FUNCTIONS **************************************************  */
   /* ************************************************** LISTA DE JOB FUNCTIONS **************************************************  */
   /* ************************************************** LISTA DE JOB FUNCTIONS **************************************************  */
-
-  /*
-    Crea las entradas de tipo aliado que antes estaban fijas en public/ediciones.blade.php.
-    Cada logo de public/img/aliados se registra como archivo general, igual que si se subiera desde el panel.
-  */
-  private function crearEntradasAliados()
-  {
-    if (Entrada::tipo(TipoEntrada::Aliado)->exists()) {
-      throw new Exception("Ya existen entradas de tipo aliado");
-    }
-
-    $aliados = [
-      ['titulo' => 'MAI! Mercado de Animación Industria', 'archivo' => 'mai.png'],
-      ['titulo' => 'Chilemonos', 'archivo' => 'chilemonos.png'],
-      ['titulo' => 'Aufiero Informática', 'archivo' => 'aufiero.png'],
-      ['titulo' => 'Maneki Workshops', 'archivo' => 'maneki.png'],
-      ['titulo' => 'Ministerio de Cultura', 'archivo' => 'ministerio-de-cultura.png'],
-      ['titulo' => 'Manuel-Antonio Monteagudo', 'archivo' => 'manuel-monteagudo.png'],
-      ['titulo' => 'Da Crew', 'archivo' => 'da-crew.png'],
-      ['titulo' => 'Punkrobot Studio', 'archivo' => 'punk-robot.png'],
-      ['titulo' => 'Pachacuti Audiovisual', 'archivo' => 'pachakuti.png'],
-    ];
-
-    $usuario = Usuario::getUsuarioLogeado();
-
-    foreach ($aliados as $i => $aliado) {
-      $ruta = public_path('img/aliados/' . $aliado['archivo']);
-      if (!file_exists($ruta)) {
-        throw new Exception("No se encontró el logo $ruta");
-      }
-
-      $archivo = new UploadedFile($ruta, $aliado['archivo'], null, null, true);
-      $archivoGen = ArchivoGeneral::GenerarArchivoGeneral($archivo, OrigenArchivoGeneral::Entrada_codArchivoFoto, $usuario);
-
-      $entrada = new Entrada();
-      $entrada->titulo = $aliado['titulo'];
-      $entrada->tipo = TipoEntrada::Aliado;
-      $entrada->slug = Str::slug($aliado['titulo']);
-      $entrada->activo = 1;
-      $entrada->orden = $i + 1;
-      $entrada->codArchivoFoto = $archivoGen->codArchivo;
-      $entrada->codUsuarioCreador = $usuario->codUsuario;
-      $entrada->fh_creacion = date('Y-m-d');
-      $entrada->save();
-    }
-  }
 }

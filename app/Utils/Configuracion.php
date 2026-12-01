@@ -13,33 +13,28 @@ class Configuracion
 
   const pesoMaximoArchivoMB = 10;
 
-  // Dominio definitivo del sitio público: base de las URLs canónicas, el sitemap y robots.txt.
-  const dominioPublico = 'https://aynimation.com';
+  // Datos del artista para el sitio público (pie de página, Open Graph y datos estructurados)
+  const nombreArtista = 'Juguito de Maracuyá';
+  const correoArtista = 'juguito.maracuya.music@gmail.com';
+  const responsableArtista = 'Diego Vigo';
+  const instagramArtista = 'https://www.instagram.com/juguito.maracuya/';
 
-  /** URL canónica (siempre https://aynimation.com, sin query string) de la página actual. */
+  /** URL canónica de la página actual, sin query string. Toma el dominio de APP_URL. */
   public static function urlCanonica(): string
   {
-    $ruta = trim(request()->path(), '/');
-    return self::dominioPublico . ($ruta === '' ? '/' : '/' . $ruta);
+    return url()->current();
   }
 
-  /** Datos estructurados schema.org de la organización (JSON-LD para Google): nombre, logo y redes. */
-  public static function datosEstructuradosOrganizacion(): array
+  /** Datos estructurados schema.org del artista (JSON-LD para Google) */
+  public static function datosEstructuradosArtista(): array
   {
     return [
       '@context' => 'https://schema.org',
-      '@type' => 'Organization',
-      'name' => 'Aynimation',
-      'alternateName' => 'Aynimation — Festival de Animación',
-      'url' => self::dominioPublico . '/',
-      'logo' => self::dominioPublico . '/img/icon-512.png',
-      'email' => 'aynimationfest@gmail.com',
-      'sameAs' => [
-        'https://www.facebook.com/aynimationfest',
-        'https://www.instagram.com/aynimationfest/',
-        'https://www.youtube.com/@aynimationfest',
-        'https://www.tiktok.com/@aynimationfest',
-      ],
+      '@type' => 'MusicGroup',
+      'name' => self::nombreArtista,
+      'url' => url('/'),
+      'email' => self::correoArtista,
+      'sameAs' => [self::instagramArtista],
     ];
   }
 

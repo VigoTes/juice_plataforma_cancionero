@@ -14,10 +14,8 @@ use App\Http\Middleware\RegistroFiltrosUsuario;
 use App\Http\Middleware\RegistroVisita;
 use App\Http\Middleware\ValidarSesionAdmin;
 use App\Routers\RouterAdminSistema;
-use App\Routers\RouterCarousel;
-use App\Routers\RouterEntrada;
+use App\Routers\RouterCancion;
 use App\Routers\RouterRol;
-use App\Routers\RouterSeccionHero;
 use App\Routers\RouterUsuario;
 use Illuminate\Support\Facades\Route;
 
@@ -51,9 +49,7 @@ Route::middleware([ValidarSesionAdmin::class])->group(function () {
 
         RouterRol::RegisterRoutes();
         RouterUsuario::RegisterRoutes();
-        RouterEntrada::RegisterRoutes();
-        RouterCarousel::RegisterRoutes();
-        RouterSeccionHero::RegisterRoutes();
+        RouterCancion::RegisterRoutes();
 
         Route::get('/no_autorizado', [AuthController::class, 'no_autorizado'])->name('no_autorizado');
 
@@ -118,11 +114,10 @@ Route::middleware([ValidarSesionAdmin::class])->group(function () {
 });
 Route::get("/execute_cron/{cron_code}", [CronController::class, 'execute_cron']);
 
-// Sitio público PRANI: cuatro páginas de navegación.
-Route::get('/', [PublicController::class, 'home'])->name('public.home');
-Route::get('/prani', [PublicController::class, 'prani'])->name('public.prani');
-Route::get('/seleccion-oficial', [PublicController::class, 'seleccionOficial'])->name('public.seleccion_oficial');
-Route::get('/ediciones', [PublicController::class, 'ediciones'])->name('public.ediciones');
+// Sitio público del cancionero
+Route::get('/', [PublicController::class, 'listado'])->name('public.listado');
+Route::get('/cancion/{slug}', [PublicController::class, 'cancion'])->name('public.cancion');
 
-// SEO: mapa del sitio para buscadores (robots.txt es estático en public/).
+// SEO: mapa del sitio y robots para buscadores
 Route::get('/sitemap.xml', [PublicController::class, 'sitemap']);
+Route::get('/robots.txt', [PublicController::class, 'robots']);

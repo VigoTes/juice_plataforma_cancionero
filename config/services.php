@@ -41,4 +41,10 @@ return [
     'redirect'      => env('GOOGLE_REDIRECT_URI'),
     'refresh_token' => env('GOOGLE_REFRESH_TOKEN'),
   ],
+
+  // Registro de visitas y clics del sitio público (API de eventos de Edulys). Vacío = desactivado.
+  'eventos_landing' => [
+    'url' => env('EVENTOS_LANDING_URL', ''),
+    'landing' => env('EVENTOS_LANDING_NOMBRE', 'cancionero'),
+  ],
 ];

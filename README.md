@@ -1,5 +1,16 @@
  
-## Sistema de gestión interna
+## Cancionero web de Juguito de Maracuyá
+
+Sitio público (`/` listado de canciones, `/cancion/{slug}` ficha) y panel administrativo (`/admin`) para subir las versiones en MP3 de cada canción, con su letra, acordes, reseña y enlaces.
+
+### Puesta en marcha local
+1. `composer install`
+2. Copiar `.env.example` a `.env`, crear la BD `cancionero` y ejecutar `php artisan key:generate`.
+3. Copiar `phinx.example.php` a `phinx.php` y ejecutar `vendor/bin/phinx migrate`.
+4. Ejecutar `documentacion/sql_pendientes.sql` y luego `vendor/bin/phinx-migrations generate`.
+5. Para subir MP3 de hasta 20 MB: en `php.ini`, `upload_max_filesize = 25M` y `post_max_size = 30M` (y en nginx `client_max_body_size 30M`).
+
+Los MP3 y portadas se guardan en `public/media/cancionero/` (fuera de git): incluir esa carpeta en los respaldos.
 
 
 

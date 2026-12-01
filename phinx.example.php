@@ -12,7 +12,7 @@ return
         'development' => [
             'adapter' => 'mysql',
             'host' => 'localhost',
-            'name' => 'cedepas_local',
+            'name' => 'cancionero',
             'user' => 'root',
             'pass' => '123456',
             'port' => '3306',

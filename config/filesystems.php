@@ -79,11 +79,13 @@ return [
       'root' => storage_path('app/archivoGeneral'),
     ],
 
-    'fotoCarousel' => [
+    // Portadas y MP3 del cancionero: dentro de public/ para que el servidor web los entregue directo
+    'cancionero' => [
       'driver' => 'local',
-      'root' => storage_path('app/public/fotoCarousel'),
-      'url' => env('APP_URL') . '/storage/fotoCarousel',
+      'root' => public_path('media/cancionero'),
+      'url' => env('APP_URL') . '/media/cancionero',
       'visibility' => 'public',
+      'throw' => true,
     ],
 
 

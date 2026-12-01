@@ -36,13 +36,6 @@ class OrigenArchivoGeneral extends Fluent implements ArrayAccess
   Muy importante: no definir otras constantes  que no sean origenes
   */
   const Usuario_codArchivoFoto         = "usuario__codArchivoFoto";
-  const FotoCarousel_codArchivoDesktop = "foto_carousel__codArchivoDesktop";
-  const FotoEntrada_codArchivo         = "foto_entrada__codArchivo";
-  const Entrada_codArchivoFoto         = "entrada__codArchivoFoto";
-  const Entrada_codArchivoDoc          = "entrada__codArchivoDoc";
-
-  const SeccionHero_codArchivoDesktop  = "seccion_hero__codArchivoDesktop";
-  const SeccionHero_codArchivoMobile   = "seccion_hero__codArchivoMobile";
 
 
 

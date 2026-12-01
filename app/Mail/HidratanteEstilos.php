@@ -4,7 +4,6 @@ namespace App\Mail;
 
 use App\Models\Configuracion;
 use App\Utils\Debug;
-use App\Models\Entrada;
 use App\Models\IntencionCompra;
 use App\Models\ParametroSistema;
 use Illuminate\Bus\Queueable;

@@ -30,3 +30,5 @@ bd_reniec.db
 
 database/database_dni_indexed.rar
 database/database_dni_indexed.sqlite
+# Portadas y MP3 subidos desde el panel del cancionero
+/public/media/*

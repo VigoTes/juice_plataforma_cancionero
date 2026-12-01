@@ -1,0 +1,1067 @@
+/* ==========================================================
+   Cancionero — Juguito de Maracuyá
+   Basado en la landing de "Canto" (maracsoft.pe/canto):
+   cerros al ocaso, cielo naranja, poncho rojo y cera de vela.
+   ========================================================== */
+
+:root {
+  --ocaso: #2a2146;        /* fondo: violeta de los cerros al anochecer */
+  --cerro: #463a73;        /* violeta medio */
+  --nube: #b3a6d8;         /* lavanda de las nubes: texto secundario */
+  --cielo: #f6a065;        /* naranja del cielo */
+  --poncho: #b4321f;       /* rojo del poncho */
+  --poncho-oscuro: #8a2214;
+  --vela: #fbeedb;         /* cera de vela: texto principal */
+
+  --linea-clara: rgba(251, 238, 219, 0.18);
+  --linea-oscura: rgba(42, 33, 70, 0.25);
+
+  --serif: "Young Serif", Georgia, "Times New Roman", serif;
+  --sans: "Karla", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+
+  --margen: clamp(1.25rem, 4vw, 4rem);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--vela);
+  background-color: var(--ocaso);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Fondo: la portada con un desenfoque fuerte para teñir la página con sus colores.
+   Va en una capa fija (no background-attachment: fixed) porque iOS no lo soporta.
+   La imagen llega por la variable --fondo, definida en el <body> de cada vista. */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+body::before {
+  background: var(--fondo, none) center / cover no-repeat, linear-gradient(160deg, var(--cerro) 0%, var(--ocaso) 60%);
+  filter: blur(28px) saturate(1.2);
+  transform: scale(1.15);
+}
+
+body::after {
+  background: linear-gradient(180deg, rgba(42, 33, 70, 0.35) 0%, rgba(42, 33, 70, 0.6) 100%);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--cielo);
+  outline-offset: 3px;
+}
+
+.visualmente-oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ----------------------------------------------------------
+   Barra superior
+   ---------------------------------------------------------- */
+
+.barra {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 1.25rem var(--margen) 0;
+}
+
+.barra__marca {
+  font-family: var(--serif);
+  font-size: 1.125rem;
+  text-decoration: none;
+  color: var(--vela);
+}
+
+.barra__enlace {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  min-height: 2.75rem;
+  font-weight: 700;
+  font-size: 0.9375rem;
+  color: var(--nube);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+/* Flecha hacia la izquierda */
+.barra__enlace::before {
+  content: "";
+  width: 0.5em;
+  height: 0.5em;
+  border-left: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+}
+
+.barra__enlace:focus-visible,
+.barra__enlace:active {
+  color: var(--cielo);
+}
+
+@media (hover: hover) {
+  .barra__enlace:hover {
+    color: var(--cielo);
+  }
+}
+
+/* Aviso para el administrador cuando ve una canción oculta */
+.aviso-previa {
+  margin: 0;
+  padding: 0.6rem var(--margen);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  text-align: center;
+  color: var(--ocaso);
+  background-color: var(--cielo);
+}
+
+/* ----------------------------------------------------------
+   Etiquetas: Inédita / Publicada
+   ---------------------------------------------------------- */
+
+.etiqueta {
+  display: inline-block;
+  padding: 0.15em 0.7em;
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.6;
+}
+
+.etiqueta--inedita {
+  color: var(--vela);
+  background-color: var(--poncho);
+}
+
+.etiqueta--publicada {
+  color: var(--ocaso);
+  background-color: var(--cielo);
+}
+
+/* ==========================================================
+   LISTADO DE CANCIONES
+   ========================================================== */
+
+.portada-listado {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: clamp(2.5rem, 7vw, 5rem) var(--margen) clamp(1.5rem, 4vw, 2.5rem);
+}
+
+.portada-listado__artista {
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: var(--cielo);
+}
+
+.portada-listado__titulo {
+  margin: 0.25rem 0 0.75rem;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(2.5rem, 7vw, 4.5rem);
+  line-height: 1.05;
+}
+
+.portada-listado__texto {
+  max-width: 36rem;
+  color: var(--nube);
+}
+
+.buscador {
+  position: relative;
+  max-width: 26rem;
+  margin-top: 1.75rem;
+}
+
+.buscador input {
+  width: 100%;
+  min-height: 3.25rem;
+  padding: 0.6rem 1.25rem 0.6rem 2.9rem;
+  border: 1px solid rgba(251, 238, 219, 0.28);
+  border-radius: 999px;
+  font: inherit;
+  color: var(--vela);
+  background-color: rgba(251, 238, 219, 0.06);
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.buscador input::placeholder {
+  color: var(--nube);
+}
+
+.buscador input:focus {
+  outline: none;
+  border-color: var(--cielo);
+}
+
+/* Lupa dibujada con CSS */
+.buscador::before,
+.buscador::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+
+.buscador::before {
+  left: 1.2rem;
+  top: 50%;
+  width: 0.85rem;
+  height: 0.85rem;
+  margin-top: -0.55rem;
+  border: 2px solid var(--nube);
+  border-radius: 50%;
+}
+
+.buscador::after {
+  left: 1.95rem;
+  top: 50%;
+  width: 0.45rem;
+  height: 2px;
+  margin-top: 0.3rem;
+  background-color: var(--nube);
+  transform: rotate(45deg);
+}
+
+.canciones {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+  gap: clamp(1rem, 2.5vw, 2rem);
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 var(--margen) clamp(3rem, 8vw, 6rem);
+  list-style: none;
+}
+
+.tarjeta {
+  display: block;
+  height: 100%;
+  text-decoration: none;
+  border-radius: 6px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.tarjeta__portada {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1 / 1;
+  border-radius: 4px;
+  background: linear-gradient(150deg, var(--cerro), var(--ocaso));
+  box-shadow: 0 30px 60px -30px rgba(12, 6, 32, 0.85);
+}
+
+.tarjeta__portada img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+/* Sin portada: la inicial del título sobre el degradado */
+.tarjeta__inicial {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  font-family: var(--serif);
+  font-size: 4rem;
+  color: var(--cielo);
+}
+
+.tarjeta__portada .etiqueta {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+}
+
+.tarjeta__titulo {
+  margin: 0.85rem 0 0.1rem;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 1.375rem;
+  line-height: 1.2;
+}
+
+.tarjeta__datos {
+  font-size: 0.9375rem;
+  color: var(--nube);
+}
+
+.tarjeta:focus-visible {
+  outline-offset: 6px;
+}
+
+@media (hover: hover) {
+  .tarjeta:hover .tarjeta__portada img {
+    transform: scale(1.04);
+  }
+
+  .tarjeta:hover .tarjeta__titulo {
+    color: var(--cielo);
+  }
+}
+
+.sin-resultados {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 var(--margen) 4rem;
+  color: var(--nube);
+}
+
+/* ==========================================================
+   FICHA DE UNA CANCIÓN
+   ========================================================== */
+
+.lanzamiento {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(320px, 1fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 5rem);
+  min-height: calc(100vh - 4rem);
+  min-height: calc(100svh - 4rem);
+  padding: var(--margen);
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.portada {
+  margin: 0;
+  justify-self: end;
+  width: 100%;
+  max-width: min(520px, calc(100svh - 2 * var(--margen)));
+}
+
+.portada img,
+.portada__vacia {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 3px;
+  box-shadow:
+    0 2px 0 rgba(251, 238, 219, 0.06),
+    0 40px 90px -30px rgba(12, 6, 32, 0.85);
+}
+
+.portada__vacia {
+  display: grid;
+  place-items: center;
+  padding: 2rem;
+  font-family: var(--serif);
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  text-align: center;
+  line-height: 1.1;
+  color: var(--cielo);
+  background: linear-gradient(150deg, var(--cerro), var(--ocaso));
+}
+
+.escuchar {
+  max-width: 30rem;
+}
+
+.artista {
+  margin-bottom: 0.4rem;
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: var(--cielo);
+}
+
+.titulo-cancion {
+  margin: 0 0 0.6rem;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(2.25rem, 5vw, 3.5rem);
+  line-height: 1.1;
+}
+
+.cabecera-datos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.85rem;
+  margin-bottom: 1.5rem;
+  font-size: 0.9375rem;
+  color: var(--nube);
+}
+
+/* Reproductor */
+
+.reproductor {
+  margin-bottom: 1.75rem;
+}
+
+.reproductor__ahora {
+  margin-bottom: 0.5rem;
+  font-size: 0.9375rem;
+  color: var(--nube);
+}
+
+.reproductor__ahora strong {
+  color: var(--vela);
+  font-weight: 700;
+}
+
+.reproductor audio {
+  display: block;
+  width: 100%;
+  height: 3rem;
+  border-radius: 999px;
+  color-scheme: dark;
+}
+
+/* Lista de versiones */
+
+.versiones {
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--linea-clara);
+}
+
+.versiones li {
+  border-bottom: 1px solid var(--linea-clara);
+}
+
+.version {
+  display: grid;
+  grid-template-columns: 1.5rem 1fr auto;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  min-height: 3.5rem;
+  padding: 0.6rem 0.5rem;
+  border: 0;
+  font: inherit;
+  text-align: left;
+  color: inherit;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.2s ease;
+}
+
+/* Triángulo de "play"; en la versión que suena se vuelve dos barras */
+.version__icono {
+  justify-self: center;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 0.45em 0 0.45em 0.75em;
+  border-color: transparent transparent transparent var(--cielo);
+}
+
+.version[aria-pressed="true"] .version__icono {
+  width: 0.75em;
+  height: 0.9em;
+  border: 0;
+  border-left: 0.25em solid var(--cielo);
+  border-right: 0.25em solid var(--cielo);
+}
+
+.version__nombre {
+  display: block;
+  font-family: var(--serif);
+  font-size: 1.1875rem;
+  line-height: 1.25;
+}
+
+.version__descripcion {
+  display: block;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: var(--nube);
+}
+
+.version__meta {
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--nube);
+  text-align: right;
+}
+
+.version[aria-pressed="true"] {
+  background-color: rgba(251, 238, 219, 0.08);
+}
+
+.version[aria-pressed="true"] .version__nombre {
+  color: var(--cielo);
+}
+
+.version:focus-visible {
+  outline-offset: 0;
+}
+
+@media (hover: hover) {
+  .version:hover {
+    background-color: rgba(251, 238, 219, 0.08);
+  }
+}
+
+/* Lista de plataformas (igual que la landing) */
+
+.plataformas {
+  list-style: none;
+  margin: 1.75rem 0 0;
+  padding: 0;
+  border-top: 1px solid var(--linea-clara);
+}
+
+.plataformas li {
+  border-bottom: 1px solid var(--linea-clara);
+}
+
+.plataforma {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 3.75rem;
+  padding: 0.75rem 0.5rem;
+  text-decoration: none;
+  transition: background-color 0.2s ease, padding 0.2s ease;
+}
+
+.plataforma__nombre {
+  font-family: var(--serif);
+  font-size: 1.4375rem;
+  line-height: 1.2;
+  text-align: left;
+}
+
+.plataforma__accion {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55em;
+  flex-shrink: 0;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--cielo);
+  transition: color 0.2s ease;
+}
+
+.plataforma__accion::before {
+  content: "";
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 0.4em 0 0.4em 0.65em;
+  border-color: transparent transparent transparent currentColor;
+}
+
+.plataforma:focus-visible,
+.plataforma:active {
+  background-color: var(--poncho);
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+.plataforma:focus-visible .plataforma__accion,
+.plataforma:active .plataforma__accion {
+  color: var(--vela);
+}
+
+@media (hover: hover) {
+  .plataforma:hover {
+    background-color: var(--poncho);
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .plataforma:hover .plataforma__accion {
+    color: var(--vela);
+  }
+}
+
+.plataforma:focus-visible {
+  outline-offset: 0;
+}
+
+/* Botón que baja a la sección de abajo */
+.ir-abajo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  min-height: 2.75rem;
+  margin-top: 1rem;
+  padding: 0.5rem 0;
+  font-weight: 700;
+  color: var(--nube);
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 0.2s ease;
+}
+
+.ir-abajo::after {
+  content: "";
+  width: 0.5em;
+  height: 0.5em;
+  margin-top: -0.25em;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+}
+
+.ir-abajo:focus-visible,
+.ir-abajo:active {
+  color: var(--cielo);
+}
+
+@media (hover: hover) {
+  .ir-abajo:hover {
+    color: var(--cielo);
+  }
+}
+
+/* ----------------------------------------------------------
+   Sección naranja: pestañas Sobre la canción / Letra / Acordes
+   ---------------------------------------------------------- */
+
+.cancionero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(16rem, 1fr);
+  column-gap: clamp(2.5rem, 6vw, 6rem);
+  row-gap: clamp(2rem, 4vw, 3rem);
+  align-items: start;
+  padding: clamp(3.5rem, 8vw, 7rem) max(var(--margen), (100% - 1100px) / 2);
+  background-color: var(--cielo);
+  color: var(--ocaso);
+}
+
+.pestanas {
+  display: flex;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.75rem;
+  border-bottom: 1px solid var(--linea-oscura);
+}
+
+.pestana {
+  position: relative;
+  min-height: 3rem;
+  padding: 0.5rem 0;
+  border: 0;
+  font-family: var(--serif);
+  font-size: 1.3125rem;
+  color: var(--ocaso);
+  background: none;
+  cursor: pointer;
+  opacity: 0.6;
+  -webkit-tap-highlight-color: transparent;
+  transition: opacity 0.2s ease;
+}
+
+.pestana[aria-selected="true"] {
+  opacity: 1;
+}
+
+.pestana[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 3px;
+  background-color: var(--poncho);
+}
+
+.pestana:focus-visible {
+  outline-color: var(--ocaso);
+}
+
+@media (hover: hover) {
+  .pestana:hover {
+    opacity: 1;
+  }
+}
+
+/* Sin JS se ven todos los paneles, uno debajo de otro */
+.js .panel[hidden] {
+  display: none;
+}
+
+.panel + .panel {
+  margin-top: 3rem;
+}
+
+.js .con-pestanas .panel + .panel {
+  margin-top: 0;
+}
+
+.panel__titulo {
+  margin: 0 0 1rem;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
+  line-height: 1.15;
+}
+
+.js .con-pestanas .panel__titulo {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Sobre la canción */
+
+.sobre {
+  max-width: 36rem;
+  font-size: 1.125rem;
+}
+
+.sobre p + p {
+  margin-top: 1em;
+}
+
+.sobre__entrada {
+  font-size: 1.3125rem;
+  line-height: 1.45;
+}
+
+.sobre__subtitulo {
+  margin: 2.25em 0 0.7em;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 1.3125rem;
+  line-height: 1.25;
+  color: var(--poncho-oscuro);
+}
+
+.temas {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.temas li {
+  position: relative;
+  padding-left: 1.4em;
+}
+
+.temas li + li {
+  margin-top: 0.6em;
+}
+
+/* Pequeña llama de vela como viñeta */
+.temas li::before {
+  content: "";
+  position: absolute;
+  left: 0.2em;
+  top: 0.5em;
+  width: 0.45em;
+  height: 0.65em;
+  border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+  background-color: var(--poncho);
+}
+
+/* Letra */
+
+.letra__texto {
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+
+.letra__texto p {
+  margin: 0 0 1.5em;
+}
+
+/* Acordes: monoespaciado y sin partir líneas, para que el acorde quede sobre su sílaba.
+   En celular se desplaza de lado. */
+.acordes {
+  margin: 0;
+  padding: 1.25rem 1.25rem 1.5rem;
+  overflow-x: auto;
+  font-family: var(--mono);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  white-space: pre;
+  color: var(--ocaso);
+  background-color: rgba(251, 238, 219, 0.45);
+  border-radius: 4px;
+  -webkit-overflow-scrolling: touch;
+  tab-size: 4;
+}
+
+.acordes__tono {
+  margin-bottom: 0.85rem;
+  font-weight: 700;
+}
+
+.panel__vacio {
+  color: var(--poncho-oscuro);
+}
+
+/* Ficha lateral: cita + créditos */
+
+.ficha {
+  position: sticky;
+  top: 2rem;
+}
+
+.cita {
+  margin: 0 0 2rem;
+  padding: 0 0 0 1.25rem;
+  border-left: 3px solid var(--poncho);
+  font-family: var(--serif);
+  font-size: 1.375rem;
+  line-height: 1.4;
+}
+
+.ficha__datos {
+  margin: 0;
+  border-top: 1px solid var(--linea-oscura);
+}
+
+.ficha__datos > div {
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--linea-oscura);
+}
+
+.ficha__datos dt {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--poncho-oscuro);
+}
+
+.ficha__datos dd {
+  margin: 0.1rem 0 0;
+  font-weight: 500;
+}
+
+/* ----------------------------------------------------------
+   Pie
+   ---------------------------------------------------------- */
+
+.pie {
+  padding: 2rem var(--margen);
+  font-size: 0.9375rem;
+  color: var(--nube);
+  text-align: center;
+}
+
+.pie .contacto {
+  margin-bottom: 0.4rem;
+  color: var(--vela);
+}
+
+.pie .contacto a {
+  color: var(--cielo);
+  text-decoration: none;
+}
+
+.pie .contacto a:hover,
+.pie .contacto a:focus-visible {
+  text-decoration: underline;
+}
+
+/* ----------------------------------------------------------
+   Entrada animada: la portada se descubre como una pincelada
+   y luego aparece el texto (solo con JS y si se permite movimiento)
+   ---------------------------------------------------------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .js .portada img,
+  .js .portada .portada__vacia {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  .js .escuchar > * {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+
+  .js.is-listo .portada img,
+  .js.is-listo .portada .portada__vacia {
+    clip-path: inset(0 0 0 0);
+    transition: clip-path 1.1s cubic-bezier(0.65, 0, 0.35, 1);
+  }
+
+  .js.is-listo .escuchar > * {
+    opacity: 1;
+    transform: none;
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .js.is-listo .escuchar > :nth-child(1) { transition-delay: 0.5s; }
+  .js.is-listo .escuchar > :nth-child(2) { transition-delay: 0.58s; }
+  .js.is-listo .escuchar > :nth-child(3) { transition-delay: 0.66s; }
+  .js.is-listo .escuchar > :nth-child(4) { transition-delay: 0.76s; }
+  .js.is-listo .escuchar > :nth-child(5) { transition-delay: 0.86s; }
+  .js.is-listo .escuchar > :nth-child(6) { transition-delay: 0.96s; }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  .ir-abajo::after {
+    animation: rebote 1.8s ease-in-out 2s infinite;
+  }
+
+  @keyframes rebote {
+    0%, 100% { translate: 0 0; }
+    50% { translate: 0 0.25em; }
+  }
+}
+
+/* ----------------------------------------------------------
+   Tablet y móvil
+   ---------------------------------------------------------- */
+
+@media (max-width: 960px) {
+  .lanzamiento {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: center;
+    gap: 1.5rem;
+    min-height: 0;
+    padding: 1rem var(--margen) max(2rem, env(safe-area-inset-bottom));
+  }
+
+  .portada {
+    justify-self: center;
+    width: min(56%, 28svh);
+    max-width: 20rem;
+  }
+
+  .portada img,
+  .portada__vacia {
+    border-radius: 6px;
+  }
+
+  .portada__vacia {
+    font-size: 1.75rem;
+  }
+
+  .escuchar {
+    max-width: 30rem;
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  .artista,
+  .titulo-cancion {
+    text-align: center;
+  }
+
+  .artista {
+    font-size: 1.0625rem;
+  }
+
+  .cabecera-datos {
+    justify-content: center;
+  }
+
+  .ir-abajo {
+    display: flex;
+    justify-content: center;
+  }
+
+  /* Enlaces como botones grandes, fáciles de tocar con el pulgar */
+  .plataformas {
+    display: grid;
+    gap: 0.6rem;
+    border-top: 0;
+  }
+
+  .plataformas li {
+    border-bottom: 0;
+  }
+
+  .plataforma {
+    min-height: 3.5rem;
+    padding: 0.6rem 1.25rem;
+    border: 1px solid rgba(251, 238, 219, 0.28);
+    border-radius: 999px;
+    background-color: rgba(251, 238, 219, 0.06);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .plataforma:focus-visible,
+  .plataforma:active {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+    border-color: var(--poncho);
+  }
+
+  .plataforma__nombre {
+    font-size: 1.3125rem;
+  }
+
+  .cancionero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ficha {
+    position: static;
+  }
+
+  .acordes {
+    margin-left: calc(-1 * var(--margen));
+    margin-right: calc(-1 * var(--margen));
+    border-radius: 0;
+    font-size: 0.875rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .plataforma__nombre {
+    font-size: 1.25rem;
+  }
+
+  .pestanas {
+    gap: 0.25rem 1.25rem;
+  }
+
+  .pestana {
+    font-size: 1.1875rem;
+  }
+}

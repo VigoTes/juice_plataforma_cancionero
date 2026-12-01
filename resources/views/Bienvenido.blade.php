@@ -1,6 +1,6 @@
 @extends('Layout.Plantilla')
 @section('titulo')
-  MaracCMS
+  Cancionero
 @endsection
 
 @section('contenido')
@@ -11,7 +11,7 @@
       <div class="bienvenido_franja"></div>
 
       <div class="bienvenido_cuerpo">
-        <img class="logo_bienvenido" src="{{ asset('img/animaton/logo_header.png') }}" alt="Aynimation - Festival de Animación">
+        <img class="logo_bienvenido" src="{{ asset('img/cancionero/apple-touch-icon.png') }}" alt="Juguito de Maracuyá">
 
         <div class="bienvenido_saludo">
           Hola, {{ $logeado->nombres }}
@@ -20,12 +20,12 @@
           Bienvenido al panel de administración
         </div>
         <div class="bienvenido_descripcion">
-          Desde el menú lateral puedes gestionar el contenido del sitio público del festival.
+          Desde el menú lateral puedes gestionar las canciones del cancionero: sus versiones, letra, acordes y enlaces.
         </div>
 
         <a class="bienvenido_boton" href="{{ url('/') }}" target="_blank">
           <i class="fas fa-external-link-alt mr-1"></i>
-          Ver sitio público
+          Ver cancionero
         </a>
       </div>
 
@@ -68,7 +68,7 @@
     /* Franja con los colores de la marca */
     .bienvenido_franja {
       height: 8px;
-      background: linear-gradient(90deg, #00be53 0%, #00be53 25%, #f00faf 25%, #f00faf 50%, #d2fc00 50%, #d2fc00 75%, #fac4e0 75%);
+      background: linear-gradient(90deg, #2a2146 0%, #2a2146 25%, #463a73 25%, #463a73 50%, #f6a065 50%, #f6a065 75%, #b4321f 75%);
     }
 
     .bienvenido_cuerpo {
@@ -76,14 +76,14 @@
     }
 
     .logo_bienvenido {
-      width: 100%;
-      max-width: 340px;
-      height: auto;
-      margin-bottom: 35px;
+      width: 110px;
+      height: 110px;
+      margin: 0 auto 30px;
+      border-radius: 50%;
     }
 
     .bienvenido_saludo {
-      color: #f00faf;
+      color: #b4321f;
       font-size: 1rem;
       font-weight: 700;
       letter-spacing: 1px;
@@ -92,7 +92,7 @@
     }
 
     .bienvenido .titulo {
-      color: #000938;
+      color: #2a2146;
       font-size: 1.6rem;
       font-weight: 800;
       line-height: 1.25;
@@ -107,7 +107,7 @@
 
     .bienvenido_boton {
       display: inline-block;
-      background-color: #000938;
+      background-color: #2a2146;
       color: #fff;
       font-weight: 700;
       padding: 10px 24px;
@@ -116,7 +116,7 @@
     }
 
     .bienvenido_boton:hover {
-      background-color: #00be53;
+      background-color: #b4321f;
       color: #fff;
       text-decoration: none;
     }

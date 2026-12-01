@@ -186,7 +186,7 @@
 <script>
   const OrigenesArchivoGeneral = JSON.parse(`@json(App\Utils\OrigenArchivoGeneral::GetOrigenesParaFront())`);
 
-  const OrigenApi = "aynimation";
+  const OrigenApi = "cancionero";
   const NombreUsuarioLogeado = "{{ $usuarioLogeadoPlantilla->getNombreCompleto() }}";
 
   $(document).on('click', '.btn-importar-excel', function() {
