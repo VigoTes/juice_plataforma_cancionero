@@ -29,7 +29,7 @@
 
       <div class="portada-listado__texto-bloque">
         <p class="portada-listado__artista">Juguito de Maracuyá</p>
-        <h1 class="portada-listado__titulo">Cancionerso</h1>
+        <h1 class="portada-listado__titulo">Cancionero</h1>
         <p class="portada-listado__texto">
           Cantautor multiinstrumentista y productor desde Trujillo, con raíces cajamarquinas. Aquí están sus canciones
           en todas sus versiones, de los primeros demos a la versión final, con su letra y sus acordes.
