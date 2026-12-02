@@ -249,6 +249,7 @@ class CancionController extends Controller
 
       $audio_guardado = AlmacenCancionero::guardarAudio($request->file('archivo'), $cancion->slug);
       $version->archivo = $audio_guardado;
+      $version->asignarOnda($request->onda);
 
       // La primera versión de la canción siempre queda como principal
       if (!$cancion->versiones()->exists()) {
@@ -288,6 +289,7 @@ class CancionController extends Controller
         $audio_guardado = AlmacenCancionero::guardarAudio($request->file('archivo'), $cancion->slug);
         $audio_anterior = $version->archivo;
         $version->archivo = $audio_guardado;
+        $version->asignarOnda($request->onda);
       }
       $version->save();
 

@@ -23,6 +23,8 @@
     @csrf
     <input type="hidden" name="codVersion" value="{{ $version->codVersion }}">
     <input type="hidden" name="duracion_seg" id="duracion_seg" value="{{ old('duracion_seg', $version->duracion_seg) }}">
+    {{-- Forma de onda del MP3 nuevo, calculada en el navegador; solo se usa si se sube un archivo --}}
+    <input type="hidden" name="onda" id="onda" value="">
 
     <div class="row">
       <div class="col-12 col-lg-8 col-xl-6">
@@ -135,6 +137,7 @@
       audio.src = URL.createObjectURL(archivo);
       audio.style.display = '';
       document.getElementById('duracion_seg').value = '';
+      calcularOnda(archivo);
 
       // Sugerir el nombre a partir del archivo si aún no se escribió uno
       const inputNombre = document.getElementById('nombre');
@@ -150,6 +153,55 @@
       document.getElementById('duracion_texto').textContent =
         'Duración: ' + Math.floor(segundos / 60) + ':' + String(segundos % 60).padStart(2, '0');
     });
+
+    /* Forma de onda para el reproductor público: 200 picos de 0 a 100.
+       Si el navegador no puede decodificar el MP3, el servidor la intenta con ffmpeg. */
+    const PUNTOS_ONDA = 200;
+    let ondaEnCurso = null;
+
+    function calcularOnda(archivo) {
+      const inputOnda = document.getElementById('onda');
+      inputOnda.value = '';
+      const Contexto = window.AudioContext || window.webkitAudioContext;
+      if (!Contexto) return;
+
+      ondaEnCurso = archivo.arrayBuffer().then(function(buffer) {
+        const contexto = new Contexto();
+        return contexto.decodeAudioData(buffer).finally(function() {
+          contexto.close();
+        });
+      }).then(function(sonido) {
+        if (inputArchivo.files[0] !== archivo) return; // eligieron otro archivo mientras tanto
+        const canales = [];
+        for (let c = 0; c < sonido.numberOfChannels; c++) canales.push(sonido.getChannelData(c));
+        const total = canales[0].length;
+        const tramo = total / PUNTOS_ONDA;
+        const paso = Math.max(1, Math.floor(tramo / 400)); // no hace falta leer cada muestra
+        const picos = [];
+        for (let i = 0; i < PUNTOS_ONDA; i++) {
+          const desde = Math.floor(i * tramo);
+          const hasta = Math.min(total, Math.floor((i + 1) * tramo));
+          let suma = 0;
+          let n = 0;
+          for (let j = desde; j < hasta; j += paso) {
+            let v = 0;
+            for (let c = 0; c < canales.length; c++) v += canales[c][j];
+            v /= canales.length;
+            suma += v * v;
+            n++;
+          }
+          picos.push(Math.sqrt(suma / Math.max(1, n)));
+        }
+        const mayor = Math.max.apply(null, picos) || 1;
+        inputOnda.value = JSON.stringify(picos.map(function(p) {
+          return Math.round(p / mayor * 100);
+        }));
+      }).catch(function() {
+        inputOnda.value = '';
+      }).finally(function() {
+        ondaEnCurso = null;
+      });
+    }
 
     function validarFormulario() {
       limpiarEstilos(['nombre', 'archivo']);
@@ -171,7 +223,10 @@
         return;
       }
       LOADER.show(inputArchivo.files.length ? "Subiendo MP3..." : "Guardando...");
-      document.form_version.submit();
+      // Si la onda aún se está calculando, se espera a que termine antes de enviar
+      Promise.resolve(ondaEnCurso).finally(function() {
+        document.form_version.submit();
+      });
     }
   </script>
 @endsection

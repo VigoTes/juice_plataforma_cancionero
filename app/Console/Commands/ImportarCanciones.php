@@ -6,6 +6,7 @@ use App\Enums\EstadoCancion;
 use App\Models\Cancion;
 use App\Models\VersionCancion;
 use App\Utils\AlmacenCancionero;
+use App\Utils\OndaAudio;
 use Illuminate\Console\Command;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
@@ -118,6 +119,7 @@ class ImportarCanciones extends Command
       $version->nombre = $nombre_version;
       $version->archivo = $audio_guardado;
       $version->duracion_seg = static::duracionSegundos($ruta);
+      $version->onda = OndaAudio::calcularConFfmpeg($ruta);
       $version->es_principal = $es_primera ? 1 : 0;
       $version->visible = 1;
       $version->orden = VersionCancion::getSiguienteOrden($cancion->codCancion);

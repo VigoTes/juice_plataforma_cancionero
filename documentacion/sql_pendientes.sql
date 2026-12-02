@@ -179,3 +179,8 @@ INSERT INTO enlace_cancion (codCancion, plataforma, nombre, texto_accion, url, o
 (@codCanto, 'spotify', NULL, 'Escuchar', 'https://open.spotify.com/intl-es/album/5vb5hMyVUhWzfJ2tmqRdGB', 2),
 (@codCanto, 'apple_music', NULL, 'Escuchar', 'https://music.apple.com/pe/album/canto-single/6819073209', 3),
 (@codCanto, 'instagram', NULL, 'Seguir', 'https://www.instagram.com/juguito.maracuya/', 4);
+
+
+-- Forma de onda de cada versión, para dibujarla en el reproductor (picos 0-100 en JSON)
+ALTER TABLE version_cancion
+  ADD COLUMN onda TEXT NULL COMMENT 'forma de onda: JSON con ~200 picos de 0 a 100, se dibuja en el reproductor' AFTER duracion_seg;

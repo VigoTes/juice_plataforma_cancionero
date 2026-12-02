@@ -186,6 +186,11 @@ a {
   background-color: var(--cielo);
 }
 
+.etiqueta--chica {
+  padding: 0.1em 0.6em;
+  font-size: 0.6875rem;
+}
+
 /* ==========================================================
    LISTADO DE CANCIONES
    ========================================================== */
@@ -547,8 +552,7 @@ a {
   max-width: min(520px, calc(100svh - 2 * var(--margen)));
 }
 
-.portada img,
-.portada__vacia {
+.portada img {
   width: 100%;
   aspect-ratio: 1 / 1;
   object-fit: cover;
@@ -558,20 +562,86 @@ a {
     0 40px 90px -30px rgba(12, 6, 32, 0.85);
 }
 
-.portada__vacia {
-  display: grid;
-  place-items: center;
-  padding: 2rem;
-  font-family: var(--serif);
-  font-size: clamp(2.5rem, 6vw, 4rem);
-  text-align: center;
-  line-height: 1.1;
-  color: var(--cielo);
-  background: linear-gradient(150deg, var(--cerro), var(--ocaso));
-}
-
 .escuchar {
   max-width: 30rem;
+}
+
+/* Canción sin portada: una sola columna, centrada */
+.lanzamiento--sin-portada {
+  grid-template-columns: minmax(0, 30rem);
+  justify-content: center;
+}
+
+/* En escritorio, sin portada el reproductor ocupa el ancho que ella dejaría libre */
+@media (min-width: 961px) {
+  .lanzamiento--sin-portada {
+    grid-template-columns: minmax(0, 56rem);
+  }
+
+  .lanzamiento--sin-portada .escuchar {
+    max-width: none;
+  }
+
+  .lanzamiento--sin-portada .titulo-cancion,
+  .lanzamiento--sin-portada .cabecera-datos,
+  .lanzamiento--sin-portada .ir-abajo {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .lanzamiento--sin-portada .titulo-cancion {
+    font-size: clamp(2.75rem, 5vw, 4.25rem);
+  }
+
+  .lanzamiento--sin-portada .ir-abajo {
+    display: flex;
+  }
+
+  .lanzamiento--sin-portada .reproductor {
+    padding: 1.75rem 2rem 1.5rem;
+    border-radius: 1.5rem;
+  }
+
+  .lanzamiento--sin-portada .mando--con-onda .mando__pista {
+    height: 7rem;
+  }
+
+  /* Botones al centro y volumen a la derecha, en la misma fila */
+  .lanzamiento--sin-portada .mando {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+  }
+
+  .lanzamiento--sin-portada .mando[hidden] {
+    display: none;
+  }
+
+  .lanzamiento--sin-portada .mando__pista,
+  .lanzamiento--sin-portada .mando__tiempos {
+    grid-column: 1 / -1;
+  }
+
+  .lanzamiento--sin-portada .mando__botones {
+    grid-column: 2;
+  }
+
+  .lanzamiento--sin-portada .mando__play {
+    width: 5.5rem;
+    height: 5.5rem;
+  }
+
+  .lanzamiento--sin-portada .mando__play svg {
+    width: 2.4rem;
+    height: 2.4rem;
+  }
+
+  .lanzamiento--sin-portada .volumen {
+    grid-column: 3;
+    justify-self: end;
+    width: 100%;
+    margin: 0;
+  }
 }
 
 .artista {
@@ -601,12 +671,51 @@ a {
 
 /* Reproductor */
 
+/* Tarjeta del reproductor: es lo protagonista de la ficha */
 .reproductor {
+  position: relative;
   margin-bottom: 1.75rem;
+  padding: 1.25rem 1.4rem 1.1rem;
+  border: 1px solid rgba(251, 238, 219, 0.16);
+  border-radius: 1.25rem;
+  background:
+    radial-gradient(120% 90% at 0% 0%, rgba(246, 160, 101, 0.16), transparent 60%),
+    rgba(42, 33, 70, 0.55);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  box-shadow:
+    inset 0 1px 0 rgba(251, 238, 219, 0.08),
+    0 30px 70px -30px rgba(12, 6, 32, 0.9);
+}
+
+/* Fila de arriba de la tarjeta: "Suena: …" a la izquierda, Inédita/Publicada a la derecha */
+.reproductor__fila {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.reproductor__fila .reproductor__ahora {
+  min-width: 0;
+  margin-bottom: 0;
+}
+
+.reproductor__fila .etiqueta {
+  flex-shrink: 0;
+}
+
+/* Sin la fila de datos bajo el título, el reproductor necesita su propio respiro */
+.titulo-cancion + .reproductor {
+  margin-top: 1.25rem;
 }
 
 .reproductor__ahora {
-  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.75rem;
   font-size: 0.9375rem;
   color: var(--nube);
 }
@@ -622,6 +731,481 @@ a {
   height: 3rem;
   border-radius: 999px;
   color-scheme: dark;
+}
+
+/* Ecualizador: barras que bailan mientras suena */
+.ecualizador {
+  display: none;
+  align-items: flex-end;
+  gap: 2px;
+  height: 0.9rem;
+}
+
+.js .ecualizador {
+  display: inline-flex;
+}
+
+.ecualizador span {
+  width: 3px;
+  height: 30%;
+  border-radius: 1px;
+  background: var(--cielo);
+  transition: height 0.3s ease;
+}
+
+.reproductor[data-estado="sonando"] .ecualizador span {
+  height: 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .reproductor[data-estado="sonando"] .ecualizador span {
+    animation: ecualizar 0.9s ease-in-out infinite alternate;
+    transform-origin: bottom;
+  }
+
+  .reproductor[data-estado="sonando"] .ecualizador span:nth-child(2) { animation-duration: 0.7s; animation-delay: -0.3s; }
+  .reproductor[data-estado="sonando"] .ecualizador span:nth-child(3) { animation-duration: 1.1s; animation-delay: -0.6s; }
+  .reproductor[data-estado="sonando"] .ecualizador span:nth-child(4) { animation-duration: 0.8s; animation-delay: -0.15s; }
+
+  @keyframes ecualizar {
+    from { transform: scaleY(0.25); }
+    to { transform: scaleY(1); }
+  }
+}
+
+/* Mando: barra de progreso, tiempos y botones */
+.mando[hidden] {
+  display: none;
+}
+
+.mando__barra {
+  --progreso: 0%;
+  --cargado: 0%;
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 1.75rem;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mando__barra::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(to right,
+      var(--cielo) var(--progreso),
+      rgba(251, 238, 219, 0.32) var(--progreso),
+      rgba(251, 238, 219, 0.32) var(--cargado),
+      rgba(251, 238, 219, 0.14) var(--cargado));
+  transition: height 0.15s ease;
+}
+
+.mando__barra::-moz-range-track {
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(to right,
+      var(--cielo) var(--progreso),
+      rgba(251, 238, 219, 0.32) var(--progreso),
+      rgba(251, 238, 219, 0.32) var(--cargado),
+      rgba(251, 238, 219, 0.14) var(--cargado));
+}
+
+.mando__barra::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 1.05rem;
+  height: 1.05rem;
+  margin-top: calc(3px - 0.525rem);
+  border: 0;
+  border-radius: 50%;
+  background: var(--vela);
+  box-shadow: 0 0 0 4px rgba(246, 160, 101, 0.35), 0 2px 6px rgba(12, 6, 32, 0.6);
+  transition: transform 0.15s ease;
+}
+
+.mando__barra::-moz-range-thumb {
+  width: 1.05rem;
+  height: 1.05rem;
+  border: 0;
+  border-radius: 50%;
+  background: var(--vela);
+  box-shadow: 0 0 0 4px rgba(246, 160, 101, 0.35), 0 2px 6px rgba(12, 6, 32, 0.6);
+}
+
+.mando__barra:active::-webkit-slider-thumb {
+  transform: scale(1.2);
+}
+
+.mando__barra:focus-visible {
+  outline: 2px solid var(--cielo);
+  outline-offset: 2px;
+  border-radius: 999px;
+}
+
+/* Con forma de onda: el lienzo va detrás y la barra encima, transparente;
+   el "thumb" de la barra se vuelve el cabezal vertical, como en un DAW */
+.mando__pista {
+  position: relative;
+}
+
+.mando__onda,
+.mando__puntero {
+  display: none;
+}
+
+.mando--con-onda .mando__pista {
+  height: 4.5rem;
+  margin: 0.25rem 0 0.15rem;
+}
+
+.mando--con-onda .mando__onda {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.mando--con-onda .mando__barra {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+}
+
+.mando--con-onda .mando__barra::-webkit-slider-runnable-track {
+  height: 100%;
+  background: transparent;
+}
+
+.mando--con-onda .mando__barra::-moz-range-track {
+  height: 100%;
+  background: transparent;
+}
+
+.mando--con-onda .mando__barra::-webkit-slider-thumb {
+  width: 2px;
+  height: 100%;
+  margin-top: 0;
+  border-radius: 1px;
+  background: var(--vela);
+  box-shadow: 0 0 8px rgba(246, 160, 101, 0.8);
+}
+
+.mando--con-onda .mando__barra::-moz-range-thumb {
+  width: 2px;
+  height: 100%;
+  border-radius: 1px;
+  background: var(--vela);
+  box-shadow: 0 0 8px rgba(246, 160, 101, 0.8);
+}
+
+.mando--con-onda .mando__barra:active::-webkit-slider-thumb {
+  transform: none;
+}
+
+@media (hover: hover) {
+  .mando--con-onda .mando__barra:hover::-webkit-slider-runnable-track {
+    height: 100%;
+  }
+
+  .mando--con-onda .mando__barra:hover::-webkit-slider-thumb {
+    margin-top: 0;
+  }
+}
+
+.mando--con-onda .mando__barra:focus-visible {
+  border-radius: 6px;
+}
+
+/* Tiempo bajo el mouse, sobre la onda */
+.mando--con-onda .mando__puntero {
+  display: block;
+  position: absolute;
+  top: -1.6rem;
+  padding: 0.1rem 0.4rem;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--ocaso);
+  background: var(--vela);
+  transform: translateX(-50%);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.mando--con-onda .mando__puntero.es-visible {
+  opacity: 1;
+}
+
+.mando__tiempos {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.1rem;
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--nube);
+}
+
+.mando__botones {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1.25rem, 5vw, 2.25rem);
+  margin-top: 0.4rem;
+}
+
+.mando__play,
+.mando__salto {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  font: inherit;
+  color: var(--vela);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mando__play {
+  position: relative;
+  width: 4.75rem;
+  height: 4.75rem;
+  border-radius: 50%;
+  background: var(--poncho);
+  box-shadow:
+    inset 0 1px 0 rgba(251, 238, 219, 0.25),
+    0 12px 30px -8px rgba(180, 50, 31, 0.75);
+  transition: transform 0.15s ease, background-color 0.2s ease;
+}
+
+.mando__play svg {
+  grid-area: 1 / 1;
+  width: 2rem;
+  height: 2rem;
+  fill: currentColor;
+}
+
+.mando__icono-pausa,
+.reproductor[data-estado="sonando"] .mando__icono-play {
+  display: none;
+}
+
+.reproductor[data-estado="sonando"] .mando__icono-pausa {
+  display: block;
+}
+
+/* Anillo que gira mientras carga */
+.mando__girando {
+  position: absolute;
+  inset: -5px;
+  border: 3px solid transparent;
+  border-top-color: var(--cielo);
+  border-radius: 50%;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.reproductor[data-estado="cargando"] .mando__girando {
+  opacity: 1;
+  animation: girar 0.9s linear infinite;
+}
+
+@keyframes girar {
+  to { transform: rotate(360deg); }
+}
+
+.mando__play:active {
+  transform: scale(0.94);
+}
+
+.mando__salto {
+  position: relative;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background: transparent;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.mando__salto svg {
+  grid-area: 1 / 1;
+  width: 2.1rem;
+  height: 2.1rem;
+  fill: currentColor;
+}
+
+.mando__salto span {
+  grid-area: 1 / 1;
+  margin-top: 0.3rem;
+  font-size: 0.625rem;
+  font-weight: 700;
+}
+
+.mando__play:focus-visible,
+.mando__salto:focus-visible {
+  outline: 2px solid var(--cielo);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .mando__play:hover {
+    background-color: var(--poncho-oscuro);
+    transform: scale(1.04);
+  }
+
+  .mando__salto:hover {
+    color: var(--cielo);
+    background-color: rgba(251, 238, 219, 0.08);
+  }
+
+  .mando__barra:hover::-webkit-slider-runnable-track {
+    height: 8px;
+  }
+
+  .mando__barra:hover::-webkit-slider-thumb {
+    margin-top: calc(4px - 0.525rem);
+  }
+}
+
+/* Volumen: parlante + barra + porcentaje, bajo los botones */
+.volumen {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  max-width: 15rem;
+  margin: 0.6rem auto 0;
+}
+
+.volumen[hidden] {
+  display: none;
+}
+
+.volumen__boton {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: var(--nube);
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.volumen__boton svg {
+  width: 1.35rem;
+  height: 1.35rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.volumen__boton svg path:first-child {
+  fill: currentColor;
+}
+
+/* El parlante muestra una, dos o ninguna onda según el nivel */
+.volumen__tachado,
+.volumen[data-nivel="mudo"] .volumen__onda1,
+.volumen[data-nivel="mudo"] .volumen__onda2,
+.volumen[data-nivel="bajo"] .volumen__onda2 {
+  display: none;
+}
+
+.volumen[data-nivel="mudo"] .volumen__tachado {
+  display: inline;
+}
+
+.volumen__boton:focus-visible {
+  outline: 2px solid var(--cielo);
+  outline-offset: 2px;
+}
+
+.volumen__barra {
+  --volumen: 100%;
+  -webkit-appearance: none;
+  appearance: none;
+  flex: 1;
+  min-width: 0;
+  height: 1.5rem;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.volumen__barra::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(to right, var(--vela) var(--volumen), rgba(251, 238, 219, 0.18) var(--volumen));
+}
+
+.volumen__barra::-moz-range-track {
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(to right, var(--vela) var(--volumen), rgba(251, 238, 219, 0.18) var(--volumen));
+}
+
+.volumen__barra::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 0.85rem;
+  height: 0.85rem;
+  margin-top: calc(2px - 0.425rem);
+  border: 0;
+  border-radius: 50%;
+  background: var(--vela);
+  box-shadow: 0 1px 4px rgba(12, 6, 32, 0.6);
+}
+
+.volumen__barra::-moz-range-thumb {
+  width: 0.85rem;
+  height: 0.85rem;
+  border: 0;
+  border-radius: 50%;
+  background: var(--vela);
+  box-shadow: 0 1px 4px rgba(12, 6, 32, 0.6);
+}
+
+.volumen__barra:focus-visible {
+  outline: 2px solid var(--cielo);
+  outline-offset: 2px;
+  border-radius: 999px;
+}
+
+.volumen__valor {
+  flex-shrink: 0;
+  width: 2.6rem;
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--nube);
+}
+
+@media (hover: hover) {
+  .volumen__boton:hover {
+    color: var(--cielo);
+    background-color: rgba(251, 238, 219, 0.08);
+  }
+
+  .volumen__barra:hover::-webkit-slider-runnable-track {
+    background: linear-gradient(to right, var(--cielo) var(--volumen), rgba(251, 238, 219, 0.18) var(--volumen));
+  }
+}
+
+/* Dentro de la tarjeta, la lista de versiones y la descarga van más discretas */
+.reproductor .versiones {
+  margin-top: 1.1rem;
 }
 
 /* Lista de versiones */
@@ -1285,8 +1869,7 @@ a {
    ---------------------------------------------------------- */
 
 @media (prefers-reduced-motion: no-preference) {
-  .js .portada img,
-  .js .portada .portada__vacia {
+  .js .portada img {
     clip-path: inset(0 100% 0 0);
   }
 
@@ -1295,8 +1878,7 @@ a {
     transform: translateY(0.75rem);
   }
 
-  .js.is-listo .portada img,
-  .js.is-listo .portada .portada__vacia {
+  .js.is-listo .portada img {
     clip-path: inset(0 0 0 0);
     transition: clip-path 1.1s cubic-bezier(0.65, 0, 0.35, 1);
   }
@@ -1338,23 +1920,48 @@ a {
     grid-template-columns: minmax(0, 1fr);
     align-content: center;
     gap: 1.5rem;
-    min-height: 0;
+    /* Ocupa justo la pantalla bajo el header: la sección naranja empieza al hacer scroll */
+    min-height: calc(100vh - 4rem);
+    min-height: calc(100svh - 4rem);
     padding: 1rem var(--margen) max(2rem, env(safe-area-inset-bottom));
   }
 
+  /* La portada toma solo el alto que sobra, para que el reproductor y el enlace
+     a la letra entren en la primera pantalla. --resto-ficha ≈ alto de todo lo demás */
   .portada {
+    --resto-ficha: 38rem;
     justify-self: center;
-    width: min(56%, 28svh);
-    max-width: 20rem;
+    width: clamp(5rem, calc(100svh - var(--resto-ficha)), min(56vw, 20rem));
   }
 
-  .portada img,
-  .portada__vacia {
+  .lanzamiento {
+    gap: 1rem;
+    padding-top: 0.5rem;
+  }
+
+  .reproductor {
+    padding: 1rem 1.1rem 0.9rem;
+  }
+
+  .mando--con-onda .mando__pista {
+    height: 3.5rem;
+  }
+
+  .mando__play {
+    width: 4.25rem;
+    height: 4.25rem;
+  }
+
+  .mando__botones {
+    margin-top: 0.2rem;
+  }
+
+  .volumen {
+    margin-top: 0.3rem;
+  }
+
+  .portada img {
     border-radius: 6px;
-  }
-
-  .portada__vacia {
-    font-size: 1.75rem;
   }
 
   .escuchar {
@@ -1425,6 +2032,18 @@ a {
     margin-right: calc(-1 * var(--margen));
     border-radius: 0;
     font-size: 0.875rem;
+  }
+}
+
+/* En celulares el volumen se maneja con los botones del equipo: la barra sobra
+   y ese espacio se le da a la portada */
+@media (max-width: 960px) and (pointer: coarse) {
+  .volumen {
+    display: none;
+  }
+
+  .portada {
+    --resto-ficha: 37rem;
   }
 }
 

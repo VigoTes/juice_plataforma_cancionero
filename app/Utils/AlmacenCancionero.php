@@ -64,6 +64,12 @@ class AlmacenCancionero
     return asset(static::CarpetaPublica . '/' . $ruta);
   }
 
+  /* Ruta en disco del archivo (para leerlo con ffmpeg, por ejemplo) */
+  public static function rutaAbsoluta(string $ruta): string
+  {
+    return Storage::disk(static::Disco)->path($ruta);
+  }
+
   public static function eliminar(?string $ruta): void
   {
     if ($ruta && Storage::disk(static::Disco)->exists($ruta)) {

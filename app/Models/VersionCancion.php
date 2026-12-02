@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Utils\AlmacenCancionero;
 use App\Utils\FechaHelper;
+use App\Utils\OndaAudio;
 use App\Utils\TextoCancion;
 use App\Exceptions\ErrorValidacion;
 use Exception;
@@ -11,26 +12,27 @@ use Illuminate\Http\Request;
 
 //START MODEL_HELPER
 /**
- * @property int $codVersion int(11)
- * @property int $codCancion int(11)
- * @property string $nombre varchar(150)    Ej: Demo voz y guitarra
- * @property string $descripcion varchar(500) NULLABLE    qué cambia en esta versión
- * @property string $archivo varchar(300)    ruta relativa del MP3 dentro de public/media/cancionero
- * @property int $duracion_seg int(11) NULLABLE
- * @property string $fecha_grabacion date NULLABLE
- * @property int $es_principal tinyint(4)    la que suena al abrir la ficha
- * @property int $visible tinyint(4)    para ocultar un demo sin borrarlo
- * @property int $orden int(11)
+ * @property int $codVersion int(11)     
+ * @property int $codCancion int(11)     
+ * @property string $nombre varchar(150)    Ej: Demo voz y guitarra 
+ * @property string $descripcion varchar(500) NULLABLE   qué cambia en esta versión 
+ * @property string $archivo varchar(300)    ruta relativa del MP3 dentro de public/media/cancionero 
+ * @property int $duracion_seg int(11) NULLABLE    
+ * @property string $onda text NULLABLE   forma de onda: JSON con ~200 picos de 0 a 100, se dibuja en el reproductor 
+ * @property string $fecha_grabacion date NULLABLE    
+ * @property int $es_principal tinyint(4)    la que suena al abrir la ficha 
+ * @property int $visible tinyint(4)    para ocultar un demo sin borrarlo 
+ * @property int $orden int(11)     
  * @method static VersionCancion findOrFail($primary_key)
  * @method static VersionCancion | null find($primary_key)
  * @method static \App\Collections\VersionCancionCollection all()
  * @method static \App\Builders\VersionCancionBuilder query()
  * @method static \App\Builders\VersionCancionBuilder where(string $column,string $operator, string $value)
  * @method static \App\Builders\VersionCancionBuilder where(string $column,string $value)
- * @method static \App\Builders\VersionCancionBuilder whereNotNull(string $column)
- * @method static \App\Builders\VersionCancionBuilder whereNull(string $column)
+ * @method static \App\Builders\VersionCancionBuilder whereNotNull(string $column) 
+ * @method static \App\Builders\VersionCancionBuilder whereNull(string $column) 
  * @method static \App\Builders\VersionCancionBuilder whereIn(string $column,array $array)
- * @method static \App\Builders\VersionCancionBuilder orderBy(string $column,array $sentido)
+ * @method static \App\Builders\VersionCancionBuilder orderBy(string $column,array $sentido) 
  */
 //END MODEL_HELPER
 
@@ -97,6 +99,20 @@ class VersionCancion extends MaracModel
   public function getUrlAudio(): string
   {
     return AlmacenCancionero::url($this->archivo);
+  }
+
+  /* Picos de la forma de onda (0-100) para el reproductor; vacío si aún no se calculó */
+  public function getPicosOnda(): array
+  {
+    $picos = $this->onda ? json_decode($this->onda, true) : null;
+    return is_array($picos) ? $picos : [];
+  }
+
+  /* Usa la onda que calculó el navegador; si no llegó, la calcula con ffmpeg (si está instalado) */
+  public function asignarOnda(?string $onda_del_navegador): void
+  {
+    $this->onda = OndaAudio::limpiar($onda_del_navegador)
+      ?? OndaAudio::calcularConFfmpeg(AlmacenCancionero::rutaAbsoluta($this->archivo));
   }
 
   /* Nombre con el que se guarda al descargar: "Canto (Demo v19) - Juguito de Maracuyá.mp3" */

@@ -60,12 +60,16 @@
                 <span class="etiqueta etiqueta--{{ $cancion->estado }}">{{ $cancion->getEstadoNombre() }}</span>
               </div>
               <h2 class="tarjeta__titulo">{{ $cancion->titulo }}</h2>
-              <p class="tarjeta__datos">
-                {{ $cant_versiones }} {{ $cant_versiones == 1 ? 'versión' : 'versiones' }}
-                @if ($cancion->getAnioLanzamiento())
-                  · {{ $cancion->getAnioLanzamiento() }}
-                @endif
-              </p>
+              @php
+                // "3 versiones · 2024"; con una sola versión no se menciona
+                $datos_tarjeta = array_filter([
+                    $cant_versiones > 1 ? $cant_versiones . ' versiones' : null,
+                    $cancion->getAnioLanzamiento(),
+                ]);
+              @endphp
+              @if (count($datos_tarjeta) > 0)
+                <p class="tarjeta__datos">{{ implode(' · ', $datos_tarjeta) }}</p>
+              @endif
             </a>
           </li>
         @endforeach

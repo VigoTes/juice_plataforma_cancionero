@@ -31,7 +31,7 @@ use App\Models\VersionCancion;
  * @method static VersionCancionCollection get(array|string $columns = ["*"])
  * @method static VersionCancion|null first()
  */
-/** @phpstan-type VersionCancionColumna "codVersion"|"codCancion"|"nombre"|"descripcion"|"archivo"|"duracion_seg"|"fecha_grabacion"|"es_principal"|"visible"|"orden" */
+/** @phpstan-type VersionCancionColumna "codVersion"|"codCancion"|"nombre"|"descripcion"|"archivo"|"duracion_seg"|"onda"|"fecha_grabacion"|"es_principal"|"visible"|"orden" */
 
 class VersionCancionBuilder extends Builder {
 
