@@ -30,7 +30,14 @@
   @endif
 
   <link rel="icon" type="image/png" href="{{ asset('img/cancionero/favicon.png') }}">
-  <link rel="apple-touch-icon" href="{{ asset('img/cancionero/apple-touch-icon.png') }}">
+  <link rel="apple-touch-icon" href="{{ asset('img/app/apple-touch-icon.png') }}">
+
+  {{-- App instalable ("Juguito"): manifest + service worker (public/sw.js) --}}
+  <link rel="manifest" href="{{ asset('manifest.json') }}">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Juguito">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -45,6 +52,19 @@
 
   <script>
     document.documentElement.className = 'js';
+
+    // Android/Chrome avisan que la web se puede instalar; se guarda el aviso para el botón "Instalar app"
+    window.addEventListener('beforeinstallprompt', function(evento) {
+      evento.preventDefault();
+      window.avisoInstalar = evento;
+      document.dispatchEvent(new Event('cancionero:instalable'));
+    });
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function() {
+        navigator.serviceWorker.register('{{ asset('sw.js') }}').catch(function() {});
+      });
+    }
   </script>
 </head>
 

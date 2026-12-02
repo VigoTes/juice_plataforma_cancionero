@@ -32,6 +32,22 @@
         en todas sus versiones, de los primeros demos a la versión final, con su letra y sus acordes.
       </p>
 
+      {{-- Instalar como app: lo muestra el script de abajo solo si el equipo lo permite --}}
+      <div class="instalar" id="instalar" hidden>
+        <button type="button" class="instalar__boton" id="instalar-boton" data-registro="instalar_app" aria-expanded="false">
+          <img src="{{ asset('img/app/icono-192.png') }}" alt="" width="192" height="192">
+          <span>
+            <span class="instalar__titulo">Instalar app</span>
+            <span class="instalar__detalle">Juguito en tu pantalla de inicio</span>
+          </span>
+        </button>
+        <p class="instalar__ayuda" id="instalar-ayuda" hidden>
+          En iPhone o iPad: toca
+          <svg viewBox="0 0 24 24" aria-label="Compartir" role="img"><path d="M12 3v12M8 7l4-4 4 4M6 11H5v10h14V11h-1" /></svg>
+          <strong>Compartir</strong> y luego <strong>«Agregar a inicio»</strong>.
+        </p>
+      </div>
+
       @if ($canciones->count() > 1)
         <div class="buscador" role="search">
           <label for="buscar" class="visualmente-oculto">Buscar canción por título</label>
@@ -144,6 +160,47 @@
 @endsection
 
 @section('scripts')
+  <script>
+    // Botón "Instalar app": en Android/Chrome abre el aviso del sistema; en iPhone explica los pasos
+    (function() {
+      'use strict';
+      var caja = document.getElementById('instalar');
+      var boton = document.getElementById('instalar-boton');
+      var ayuda = document.getElementById('instalar-ayuda');
+      if (!caja) return;
+
+      var yaInstalada = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+      if (yaInstalada) return;
+
+      var esIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) ||
+        (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1); // iPad se presenta como Mac
+
+      function mostrar() {
+        caja.hidden = false;
+      }
+
+      if (esIOS || window.avisoInstalar) mostrar();
+      document.addEventListener('cancionero:instalable', mostrar);
+
+      boton.addEventListener('click', function() {
+        if (window.avisoInstalar) {
+          window.avisoInstalar.prompt();
+          // El aviso solo se usa una vez: se esconde el botón hasta que el navegador mande otro
+          window.avisoInstalar = null;
+          caja.hidden = true;
+          return;
+        }
+        if (esIOS) {
+          ayuda.hidden = !ayuda.hidden;
+          boton.setAttribute('aria-expanded', ayuda.hidden ? 'false' : 'true');
+        }
+      });
+
+      window.addEventListener('appinstalled', function() {
+        caja.hidden = true;
+      });
+    })();
+  </script>
   <script>
     // Buscador: filtra las tarjetas en el navegador, sin consultar al servidor
     (function() {

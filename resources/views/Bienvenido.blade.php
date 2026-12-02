@@ -11,7 +11,7 @@
       <div class="bienvenido_franja"></div>
 
       <div class="bienvenido_cuerpo">
-        <img class="logo_bienvenido" src="{{ asset('img/cancionero/apple-touch-icon.png') }}" alt="Juguito de Maracuyá">
+        <img class="logo_bienvenido" src="{{ asset('img/app/icono-192.png') }}" alt="Juguito de Maracuyá">
 
         <div class="bienvenido_saludo">
           Hola, {{ $logeado->nombres }}

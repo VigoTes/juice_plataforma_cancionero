@@ -55,8 +55,8 @@
   @endif
 
   <nav class="barra" aria-label="Navegación">
+    <a class="barra__enlace" href="{{ route('public.listado') }}" data-registro="volver_cancionero">Regresar al cancionero</a>
     <a class="barra__marca" href="{{ route('public.listado') }}">{{ Configuracion::nombreArtista }}</a>
-    <a class="barra__enlace" href="{{ route('public.listado') }}" data-registro="volver_cancionero">Cancionero</a>
   </nav>
 
   <main>
