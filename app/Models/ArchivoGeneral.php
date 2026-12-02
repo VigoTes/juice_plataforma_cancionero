@@ -2,7 +2,6 @@
 
 namespace App\Models;
 
-use App\Conectors\GoogleDriveConector;
 use App\Utils\Debug;
 use App\Utils\FechaHelper;
 use App\Utils\FechaHora;
@@ -133,7 +132,6 @@ class ArchivoGeneral extends MaracModel
     $arch->size_bytes = 0;
     $arch->fecha_hora_creacion = Carbon::now();
     $arch->codUsuarioCreador = $usuario->codUsuario;
-    // $arch->enviado_drive = 0;
     $arch->save();
 
     $arch->secret_code = $arch->generarSecretCode();
@@ -234,33 +232,6 @@ class ArchivoGeneral extends MaracModel
   public function getDownloadUrl(): string
   {
     return route('archivo_general.descargar', $this->secret_code);
-  }
-
-  public function enviarADrive()
-  {
-    /*
-    $path = $this->getAbsolutePath();
-    $folder_id = env('GOOGLE_DRIVE_FOLDER_ID');
-    GoogleDriveConector::uploadToGoogleDrive($path, $folder_id);
-
-    $this->enviado_drive = 1;
-    $this->fh_envio_drive = Carbon::now();
-    $this->save();
-    */
-  }
-
-  public function estaEnviadoADrive(): bool
-  {
-    return false; // $this->enviado_drive == 1;
-  }
-  public function getFechaHoraEnvioADrive(): string
-  {
-    if (!$this->estaEnviadoADrive()) {
-      return "";
-    }
-    $f = new FechaHora($this->fh_envio_drive);
-
-    return $f->to_text_abreviado();
   }
 
 

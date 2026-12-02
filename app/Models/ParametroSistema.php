@@ -108,11 +108,6 @@ class ParametroSistema extends MaracModel
     ];
   }
 
-  public static function google_drive_refresh_token(): string
-  {
-    return self::get_string('google_drive_refresh_token');
-  }
-
 
   public static function tamaño_disponible(): int
   {

@@ -70,12 +70,6 @@
                 <th>
                   F. Hora
                 </th>
-                <th>
-                  En Drive
-                </th>
-                <th>
-                  hora envio drive
-                </th>
               </tr>
 
             </thead>
@@ -106,15 +100,6 @@
                   </td>
                   <td>
                     {{ $archivo->getFechaHoraCreacion() }}
-                  </td>
-                  <td class="text-center">
-                    <div class="badge {{ $archivo->estaEnviadoADrive() ? 'badge-success' : 'badge-danger' }}">
-                      {{ $archivo->estaEnviadoADrive() ? 'Si' : 'No' }}
-                    </div>
-
-                  </td>
-                  <td>
-                    {{ $archivo->getFechaHoraEnvioADrive() }}
                   </td>
 
 
