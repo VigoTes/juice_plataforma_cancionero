@@ -515,13 +515,15 @@ a {
 @media (max-width: 760px) {
   .portada-listado {
     grid-template-columns: minmax(0, 1fr);
-    gap: 1.75rem;
+    gap: 1.25rem;
+    padding-top: 1.5rem;
   }
 
+  /* Foto chica: lo importante en la primera pantalla es instalar y buscar */
   .portada-listado__foto {
     order: 0;
     justify-self: center;
-    max-width: 22rem;
+    max-width: 8rem;
   }
 }
 
