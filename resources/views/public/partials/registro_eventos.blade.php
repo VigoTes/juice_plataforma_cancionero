@@ -6,6 +6,8 @@
   - Al ocultar/cerrar la página se envía lo pendiente con sendBeacon.
   - Cada evento lleva un "id" único: el servidor debe ignorar ids repetidos.
   - Se envía como text/plain (JSON dentro) para que sea una petición "simple" sin preflight CORS.
+  - Con Turbo las páginas cambian sin recargar: este script corre una sola vez y cada cambio de
+    página (turbo:load) cuenta como una visita nueva, con su propio vista_id.
 --}}
 @php
   $url_eventos = config('services.eventos_landing.url');
@@ -14,6 +16,9 @@
   <script>
     (function() {
       'use strict';
+      // Turbo vuelve a ejecutar los scripts del <body> en cada página: solo la primera vez sirve
+      if (window.registroCancioneroIniciado) return;
+      window.registroCancioneroIniciado = true;
 
       var URL_API = @json($url_eventos);
       var LANDING = @json(config('services.eventos_landing.landing'));
@@ -279,6 +284,44 @@
         }
         intento = 0;
         vaciar();
+      });
+
+      // 6. Cambio de página con Turbo (sin recarga): se cierra la vista anterior y empieza otra.
+      //    El primer turbo:load es la carga inicial, ya registrada arriba.
+      var primeraCarga = true;
+      var urlAnterior = location.href;
+      document.addEventListener('turbo:load', function() {
+        if (primeraCarga) {
+          primeraCarga = false;
+          return;
+        }
+        if (location.href === urlAnterior) return;
+
+        // Permanencia de la vista que termina
+        if (visibleDesde !== null) {
+          visibleMs += Date.now() - visibleDesde;
+          registrar('permanencia', {
+            segundos_visibles: Math.round(visibleMs / 1000),
+            scroll_max: scrollMax
+          });
+        }
+
+        // Vista nueva: contexto nuevo (objeto nuevo, para no tocar los eventos ya en la cola)
+        vistaId = uuid();
+        contexto = Object.assign({}, contexto, {
+          url: location.href,
+          ruta: location.pathname,
+          referrer: urlAnterior,
+          parametros: parametrosUrl(),
+          ventana: (window.innerWidth || 0) + 'x' + (window.innerHeight || 0)
+        });
+        urlAnterior = location.href;
+        umbrales = [25, 50, 75, 100];
+        scrollMax = 0;
+        visibleMs = 0;
+        visibleDesde = document.visibilityState === 'visible' ? Date.now() : null;
+
+        registrar('visita', { navegacion: 'turbo' });
       });
     })();
   </script>

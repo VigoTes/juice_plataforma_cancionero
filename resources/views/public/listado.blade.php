@@ -172,6 +172,12 @@
       var yaInstalada = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
       if (yaInstalada) return;
 
+      // Con Turbo esta página se va sin recargar: los eventos globales se sueltan al salir
+      var salida = new AbortController();
+      document.addEventListener('turbo:before-render', function() {
+        salida.abort();
+      }, { once: true });
+
       var esIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) ||
         (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1); // iPad se presenta como Mac
 
@@ -180,7 +186,7 @@
       }
 
       if (esIOS || window.avisoInstalar) mostrar();
-      document.addEventListener('cancionero:instalable', mostrar);
+      document.addEventListener('cancionero:instalable', mostrar, { signal: salida.signal });
 
       boton.addEventListener('click', function() {
         if (window.avisoInstalar) {
@@ -198,7 +204,7 @@
 
       window.addEventListener('appinstalled', function() {
         caja.hidden = true;
-      });
+      }, { signal: salida.signal });
     })();
   </script>
   <script>

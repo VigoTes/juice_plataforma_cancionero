@@ -2175,3 +2175,224 @@ a {
     font-size: 1.1875rem;
   }
 }
+
+/* ==========================================================
+   MINI-REPRODUCTOR (fijo abajo, sigue sonando al navegar)
+   ========================================================== */
+
+.mini {
+  position: fixed;
+  left: 50%;
+  bottom: max(0.75rem, env(safe-area-inset-bottom));
+  z-index: 50;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 0.35rem;
+  width: min(40rem, calc(100% - 1.5rem));
+  padding: 0.55rem 0.5rem 0.5rem 0.55rem;
+  border: 1px solid rgba(251, 238, 219, 0.16);
+  border-radius: 1rem;
+  background: rgba(42, 33, 70, 0.88);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 20px 50px -15px rgba(12, 6, 32, 0.9);
+  transform: translateX(-50%);
+  overflow: hidden;
+}
+
+.mini[hidden] {
+  display: none;
+}
+
+/* Que el pie de página no quede tapado por el mini-reproductor */
+html.con-mini body {
+  padding-bottom: 5.5rem;
+}
+
+.mini__info {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-width: 0;
+  color: inherit;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mini__portada {
+  width: 2.75rem;
+  height: 2.75rem;
+  flex-shrink: 0;
+  border-radius: 0.5rem;
+  object-fit: cover;
+}
+
+.mini__textos {
+  min-width: 0;
+}
+
+.mini__titulo,
+.mini__version {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.mini__titulo {
+  font-family: var(--serif);
+  font-size: 1rem;
+  line-height: 1.3;
+}
+
+.mini__version {
+  font-size: 0.8125rem;
+  line-height: 1.3;
+  color: var(--nube);
+}
+
+@media (hover: hover) {
+  .mini__info:hover .mini__titulo {
+    color: var(--cielo);
+  }
+}
+
+.mini__info:focus-visible {
+  outline: 2px solid var(--cielo);
+  outline-offset: 2px;
+  border-radius: 0.5rem;
+}
+
+.mini__play,
+.mini__cerrar {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: var(--vela);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mini__play {
+  width: 2.75rem;
+  height: 2.75rem;
+  background: var(--poncho);
+}
+
+.mini__play svg {
+  grid-area: 1 / 1;
+  width: 1.3rem;
+  height: 1.3rem;
+  fill: currentColor;
+}
+
+.mini__icono-pausa,
+.mini[data-estado="sonando"] .mini__icono-play {
+  display: none;
+}
+
+.mini[data-estado="sonando"] .mini__icono-pausa {
+  display: block;
+}
+
+.mini__girando {
+  position: absolute;
+  inset: -3px;
+  border: 2px solid transparent;
+  border-top-color: var(--cielo);
+  border-radius: 50%;
+  opacity: 0;
+}
+
+.mini[data-estado="cargando"] .mini__girando {
+  opacity: 1;
+  animation: girar 0.9s linear infinite;
+}
+
+.mini__cerrar {
+  width: 2.25rem;
+  height: 2.25rem;
+  color: var(--nube);
+  background: transparent;
+}
+
+.mini__cerrar svg {
+  width: 1.1rem;
+  height: 1.1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.mini__play:focus-visible,
+.mini__cerrar:focus-visible {
+  outline: 2px solid var(--cielo);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) {
+  .mini__play:hover {
+    background: var(--poncho-oscuro);
+  }
+
+  .mini__cerrar:hover {
+    color: var(--vela);
+    background: rgba(251, 238, 219, 0.08);
+  }
+}
+
+/* Barra de progreso: línea fina en el borde de arriba, se puede tocar para saltar */
+.mini__barra {
+  --progreso: 0%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  height: 0.75rem;
+  margin: 0;
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.mini__barra::-webkit-slider-runnable-track {
+  height: 3px;
+  background: linear-gradient(to right, var(--cielo) var(--progreso), rgba(251, 238, 219, 0.15) var(--progreso));
+}
+
+.mini__barra::-moz-range-track {
+  height: 3px;
+  background: linear-gradient(to right, var(--cielo) var(--progreso), rgba(251, 238, 219, 0.15) var(--progreso));
+}
+
+.mini__barra::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 0;
+  height: 0;
+  border: 0;
+}
+
+.mini__barra::-moz-range-thumb {
+  width: 0;
+  height: 0;
+  border: 0;
+}
+
+.mini__barra:focus-visible {
+  outline: 2px solid var(--cielo);
+  outline-offset: -2px;
+}
+
+/* Barra de carga de Turbo al cambiar de página */
+.turbo-progress-bar {
+  height: 3px;
+  background-color: var(--cielo);
+}
