@@ -404,6 +404,31 @@
       el.play.setAttribute('aria-label', estadoActual === 'sonando' ? 'Pausar' : 'Reproducir');
     }
 
+    // ---- Volumen (oculto donde no se puede cambiar: iPhone/iPad) ----
+    var cajaVolumen = document.getElementById('mini-volumen');
+    var barraVolumen = document.getElementById('mini-volumen-barra');
+    var btnSilencio = document.getElementById('mini-silencio');
+
+    function pintarVolumen() {
+      var valor = volumen();
+      barraVolumen.value = valor;
+      barraVolumen.style.setProperty('--volumen', valor + '%');
+      barraVolumen.setAttribute('aria-valuetext', valor + '%');
+      cajaVolumen.setAttribute('data-nivel', valor === 0 ? 'mudo' : (valor < 50 ? 'bajo' : 'alto'));
+      btnSilencio.setAttribute('aria-pressed', valor === 0 ? 'true' : 'false');
+      btnSilencio.setAttribute('aria-label', valor === 0 ? 'Quitar silencio' : 'Silenciar');
+    }
+
+    if (!volumenEditable) {
+      cajaVolumen.hidden = true;
+    } else {
+      barraVolumen.addEventListener('input', function() {
+        ponerVolumen(barraVolumen.value);
+      });
+      btnSilencio.addEventListener('click', alternarSilencio);
+      pintarVolumen();
+    }
+
     suscribir(function(tipo) {
       if (tipo === 'pista') {
         pintarPista();
@@ -412,6 +437,8 @@
         pintarEstado();
       } else if (tipo === 'tiempo' || tipo === 'duracion') {
         pintarTiempo();
+      } else if (tipo === 'volumen' && volumenEditable) {
+        pintarVolumen();
       }
     });
     pintarPista();

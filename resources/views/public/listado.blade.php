@@ -6,12 +6,15 @@
 @endphp
 
 @section('titulo_pagina', 'Cancionero — ' . Configuracion::nombreArtista)
-@section('descripcion', Configuracion::nombreArtista . ': cantautor de Trujillo con raíces cajamarquinas. Escucha sus canciones en todas sus versiones, con su letra y acordes.')
+@section('descripcion',
+  Configuracion::nombreArtista .
+  ': cantautor de Trujillo con raíces cajamarquinas. Escucha sus canciones en todas sus
+  versiones, con su letra y acordes.')
 
-@if ($con_portada)
-  @section('fondo', $con_portada->getUrlPortada())
-@endif
-@section('og_imagen', asset('img/fotos/luna-roja.jpg'))
+  @if ($con_portada)
+    @section('fondo', $con_portada->getUrlPortada())
+  @endif
+  @section('og_imagen', asset('img/fotos/luna-roja.jpg'))
 @section('precargas')
   <link rel="preload" as="image" href="{{ asset('img/fotos/luna-roja.jpg') }}">
 @endsection
@@ -25,35 +28,37 @@
       </figure>
 
       <div class="portada-listado__texto-bloque">
-      <p class="portada-listado__artista">{{ Configuracion::nombreArtista }}</p>
-      <h1 class="portada-listado__titulo">Cancionero</h1>
-      <p class="portada-listado__texto">
-        Cantautor multiinstrumentista y productor desde Trujillo, con raíces cajamarquinas. Aquí están sus canciones
-        en todas sus versiones, de los primeros demos a la versión final, con su letra y sus acordes.
-      </p>
-
-      {{-- Instalar como app: lo muestra el script de abajo solo si el equipo lo permite --}}
-      <div class="instalar" id="instalar" hidden>
-        <button type="button" class="instalar__boton" id="instalar-boton" data-registro="instalar_app" aria-expanded="false">
-          <img src="{{ asset('img/app/icono-192.png') }}" alt="" width="192" height="192">
-          <span>
-            <span class="instalar__titulo">Instalar app</span>
-            <span class="instalar__detalle">Juguito en tu pantalla de inicio</span>
-          </span>
-        </button>
-        <p class="instalar__ayuda" id="instalar-ayuda" hidden>
-          En iPhone o iPad: toca
-          <svg viewBox="0 0 24 24" aria-label="Compartir" role="img"><path d="M12 3v12M8 7l4-4 4 4M6 11H5v10h14V11h-1" /></svg>
-          <strong>Compartir</strong> y luego <strong>«Agregar a inicio»</strong>.
+        <p class="portada-listado__artista">Juguito de Maracuyá</p>
+        <h1 class="portada-listado__titulo">Cancionerso</h1>
+        <p class="portada-listado__texto">
+          Cantautor multiinstrumentista y productor desde Trujillo, con raíces cajamarquinas. Aquí están sus canciones
+          en todas sus versiones, de los primeros demos a la versión final, con su letra y sus acordes.
         </p>
-      </div>
 
-      @if ($canciones->count() > 1)
-        <div class="buscador" role="search">
-          <label for="buscar" class="visualmente-oculto">Buscar canción por título</label>
-          <input type="search" id="buscar" placeholder="Buscar canción" autocomplete="off">
+        {{-- Instalar como app: lo muestra el script de abajo solo si el equipo lo permite --}}
+        <div class="instalar" id="instalar" hidden>
+          <button type="button" class="instalar__boton" id="instalar-boton" data-registro="instalar_app" aria-expanded="false">
+            <img src="{{ asset('img/app/icono-192.png') }}" alt="" width="192" height="192">
+            <span>
+              <span class="instalar__titulo">Instalar app</span>
+              <span class="instalar__detalle">Juguito en tu pantalla de inicio</span>
+            </span>
+          </button>
+          <p class="instalar__ayuda" id="instalar-ayuda" hidden>
+            En iPhone o iPad: toca
+            <svg viewBox="0 0 24 24" aria-label="Compartir" role="img">
+              <path d="M12 3v12M8 7l4-4 4 4M6 11H5v10h14V11h-1" />
+            </svg>
+            <strong>Compartir</strong> y luego <strong>«Agregar a inicio»</strong>.
+          </p>
         </div>
-      @endif
+
+        @if ($canciones->count() > 1)
+          <div class="buscador" role="search">
+            <label for="buscar" class="visualmente-oculto">Buscar canción por título</label>
+            <input type="search" id="buscar" placeholder="Buscar canción" autocomplete="off">
+          </div>
+        @endif
       </div>
     </header>
 
@@ -112,23 +117,25 @@
           memoria, de los que ya no están y de lo que aún queda por contar.
         </p>
         <p>
-          En esa misma línea, en 2023 creó <a href="https://copleando.pe" target="_blank" rel="noopener" data-registro="copleando">copleando.pe</a>,
+          En esa misma línea, en 2023 creó <a href="https://copleando.pe" target="_blank" rel="noopener"
+            data-registro="copleando">copleando.pe</a>,
           una plataforma para preservar las coplas de carnaval cajamarquino, patrimonio oral de Cajamarca.
         </p>
       </div>
 
       <div class="proyecto__lateral">
-      <figure class="proyecto__foto">
-        <img src="{{ asset('img/fotos/escalinata.jpg') }}" width="1335" height="1178" loading="lazy"
-          alt="Juguito de Maracuyá sentado en una escalinata de concreto, bajo un cielo nublado">
-      </figure>
+        <figure class="proyecto__foto">
+          <img src="{{ asset('img/fotos/escalinata.jpg') }}" width="1335" height="1178" loading="lazy"
+            alt="Juguito de Maracuyá sentado en una escalinata de concreto, bajo un cielo nublado">
+        </figure>
 
-      <ul class="proyecto__datos">
-        <li><span>Desde</span> Trujillo, con raíces en Cajamarca</li>
-        <li><span>Sonido</span> Canto popular, coplas de carnaval, indie y sintetizadores</li>
-        <li><span>Compone desde</span> 2016</li>
-        <li><span>Síguelo en</span> <a href="{{ Configuracion::instagramArtista }}" target="_blank" rel="noopener" data-registro="instagram">Instagram</a></li>
-      </ul>
+        <ul class="proyecto__datos">
+          <li><span>Desde</span> Trujillo, con raíces en Cajamarca</li>
+          <li><span>Sonido</span> Canto popular, coplas de carnaval, indie y sintetizadores</li>
+          <li><span>Compone desde</span> 2016</li>
+          <li><span>Síguelo en</span> <a href="{{ Configuracion::instagramArtista }}" target="_blank" rel="noopener"
+              data-registro="instagram">Instagram</a></li>
+        </ul>
       </div>
     </section>
 
@@ -151,7 +158,8 @@
       <ul class="galeria">
         @foreach ($fotos_vivo as [$foto, $ancho, $alto, $alt])
           <li>
-            <img src="{{ asset('img/fotos/' . $foto . '.jpg') }}" width="{{ $ancho }}" height="{{ $alto }}" loading="lazy" alt="{{ $alt }}">
+            <img src="{{ asset('img/fotos/' . $foto . '.jpg') }}" width="{{ $ancho }}" height="{{ $alto }}" loading="lazy"
+              alt="{{ $alt }}">
           </li>
         @endforeach
       </ul>
@@ -176,7 +184,9 @@
       var salida = new AbortController();
       document.addEventListener('turbo:before-render', function() {
         salida.abort();
-      }, { once: true });
+      }, {
+        once: true
+      });
 
       var esIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) ||
         (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1); // iPad se presenta como Mac
@@ -186,7 +196,9 @@
       }
 
       if (esIOS || window.avisoInstalar) mostrar();
-      document.addEventListener('cancionero:instalable', mostrar, { signal: salida.signal });
+      document.addEventListener('cancionero:instalable', mostrar, {
+        signal: salida.signal
+      });
 
       boton.addEventListener('click', function() {
         if (window.avisoInstalar) {
@@ -204,7 +216,9 @@
 
       window.addEventListener('appinstalled', function() {
         caja.hidden = true;
-      }, { signal: salida.signal });
+      }, {
+        signal: salida.signal
+      });
     })();
   </script>
   <script>

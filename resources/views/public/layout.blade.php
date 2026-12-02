@@ -97,6 +97,18 @@
         <span class="mini__version" id="mini-version"></span>
       </span>
     </a>
+    <div class="volumen mini__volumen" id="mini-volumen" data-nivel="alto">
+      <button type="button" class="volumen__boton" id="mini-silencio" aria-label="Silenciar" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 9v6h4l5 4V5L8 9H4z" />
+          <path class="volumen__onda1" d="M15.5 8.5a5 5 0 0 1 0 7" />
+          <path class="volumen__onda2" d="M18 6a8.5 8.5 0 0 1 0 12" />
+          <path class="volumen__tachado" d="M16 9l6 6M22 9l-6 6" />
+        </svg>
+      </button>
+      <input type="range" class="volumen__barra" id="mini-volumen-barra" min="0" max="100" step="1" value="100"
+        aria-label="Volumen" aria-valuetext="100%">
+    </div>
     <button type="button" class="mini__play" id="mini-play" aria-label="Reproducir">
       <svg class="mini__icono-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>
       <svg class="mini__icono-pausa" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4.2" height="14" rx="1.2"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.2"/></svg>
