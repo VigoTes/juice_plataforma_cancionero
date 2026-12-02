@@ -176,6 +176,7 @@
 
   audio.addEventListener('play', function() {
     estado('sonando');
+    pedirLista();
     // Aviso para el registro de eventos (partials/registro_eventos)
     if (pista) {
       document.dispatchEvent(new CustomEvent('cancionero:reproducir', {
@@ -194,8 +195,57 @@
     estado('cargando');
   });
   audio.addEventListener('ended', function() {
-    estado('pausado');
+    if (!siguiente()) estado('pausado');
   });
+
+  // ---- Lista de reproducción: el orden del home. Al terminar una canción suena la siguiente;
+  //      después de la última vuelve a la primera. Se pide una vez, cuando empieza a sonar algo,
+  //      para que el cambio sea inmediato (también con el celular bloqueado). ----
+  var lista = null;
+  var pidiendoLista = false;
+
+  function pedirLista() {
+    if (lista || pidiendoLista) return;
+    pidiendoLista = true;
+    fetch('/lista_reproduccion', { headers: { 'Accept': 'application/json' } }).then(function(r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    }).then(function(datos) {
+      if (Array.isArray(datos) && datos.length) lista = datos;
+    }).catch(function() {}).then(function() {
+      pidiendoLista = false;
+    });
+  }
+
+  function posicionEnLista() {
+    if (!lista || !pista) return -1;
+    for (var i = 0; i < lista.length; i++) {
+      if (lista[i].slug === pista.slug) return i;
+    }
+    return -1;
+  }
+
+  // Salta en la lista (+1 siguiente, -1 anterior), dando la vuelta en los extremos
+  function moverEnLista(paso) {
+    if (!lista || !lista.length) return false;
+    var i = posicionEnLista();
+    var destino = i === -1 ? 0 : (i + paso + lista.length) % lista.length;
+    cargar(lista[destino], { reproducir: true });
+    return true;
+  }
+
+  function siguiente() {
+    return moverEnLista(1);
+  }
+
+  function anterior() {
+    // Como en cualquier reproductor: si ya avanzó unos segundos, "anterior" vuelve al inicio
+    if (audio.currentTime > 3) {
+      irA(0);
+      return true;
+    }
+    return moverEnLista(-1);
+  }
   audio.addEventListener('timeupdate', function() {
     if (!descargando) emitir('tiempo');
   });
@@ -275,7 +325,9 @@
       pause: function() { audio.pause(); },
       seekbackward: function() { irA(audio.currentTime - 10); },
       seekforward: function() { irA(audio.currentTime + 10); },
-      seekto: function(e) { irA(e.seekTime); }
+      seekto: function(e) { irA(e.seekTime); },
+      nexttrack: function() { siguiente(); },
+      previoustrack: function() { anterior(); }
     };
     Object.keys(acciones).forEach(function(accion) {
       try {
@@ -292,6 +344,8 @@
     reproducir: reproducir,
     pausar: function() { audio.pause(); },
     alternar: alternar,
+    siguiente: siguiente,
+    anterior: anterior,
     irA: irA,
     saltar: function(segundos) { irA(audio.currentTime + segundos); },
     actual: function() { return pista; },

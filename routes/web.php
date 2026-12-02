@@ -117,6 +117,8 @@ Route::get("/execute_cron/{cron_code}", [CronController::class, 'execute_cron'])
 // Sitio público del cancionero
 Route::get('/', [PublicController::class, 'listado'])->name('public.listado');
 Route::get('/cancion/{slug}', [PublicController::class, 'cancion'])->name('public.cancion');
+// Lista de reproducción (orden del home) para pasar a la siguiente canción; la pide public/js/reproductor.js
+Route::get('/lista_reproduccion', [PublicController::class, 'lista_reproduccion']);
 
 // SEO: mapa del sitio y robots para buscadores
 Route::get('/sitemap.xml', [PublicController::class, 'sitemap']);

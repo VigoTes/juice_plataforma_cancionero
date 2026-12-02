@@ -45,6 +45,35 @@ class PublicController extends Controller
     return $respuesta;
   }
 
+  /*
+    Canciones en el mismo orden del home, cada una con su versión principal: el reproductor
+    la usa para pasar a la siguiente al terminar (y al llegar a la última vuelve a la primera).
+  */
+  public function lista_reproduccion()
+  {
+    $lista = [];
+    foreach (Cancion::getVisiblesParaWeb() as $cancion) {
+      $version = $cancion->getVersionPrincipal();
+      if (!$version) {
+        continue;
+      }
+      $lista[] = [
+          'slug' => $cancion->slug,
+          'titulo' => $cancion->titulo,
+          'artista' => Configuracion::nombreArtista,
+          'url' => $cancion->getUrlPublica(),
+          'portada' => $cancion->portada ? $cancion->getUrlPortada() : '',
+          'version' => [
+              'id' => $version->codVersion,
+              'nombre' => $version->nombre,
+              'src' => $version->getUrlAudio(),
+              'duracion' => $version->duracion_seg,
+          ],
+      ];
+    }
+    return response()->json($lista, 200, [], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+  }
+
   private static function puedeGestionarCanciones(): bool
   {
     try {
