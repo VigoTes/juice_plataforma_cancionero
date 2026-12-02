@@ -43,17 +43,15 @@ jobs:
           Archivos modificados: ${{ steps.changed_files.outputs.count }}
           ${{ steps.changed_files.outputs.list }}
 
-    - name: sync files
-      uses: SamKirkland/FTP-Deploy-Action@4.3.3
+    - name: deploy via SSH on VPS   
+      uses: appleboy/ssh-action@v1.0.3
       with:
-        server: ${{vars.FTP_SERVER}}
-        username: ${{vars.FTP_USERNAME_PROD}}
-        password: ${{secrets.FTP_PASSWORD_PROD}}
-        exclude: |
-          **/.git*
-          **/.git*/**
-          **/node_modules/**
-          **/vendor/**
+        host: ${{ vars.VPS_HOST }}
+        username: ${{ vars.VPS_USER }}
+        key: ${{ secrets.VPS_SSH_KEY }}
+        script: |
+          cd /var/www/juice_plataforma_cancionero
+          git pull
 
     - name: send telegram message on success
       if: success()
@@ -70,6 +68,7 @@ jobs:
           Archivos modificados: ${{ steps.changed_files.outputs.count }}
           ${{ steps.changed_files.outputs.list }}
           Ver cambios: https://github.com/${{ github.repository }}/commit/${{github.sha}}
+
 
     - name: send telegram message on failure
       if: failure()
